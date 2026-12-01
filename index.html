@@ -361,6 +361,27 @@ footer .flogos img{height:44px;width:auto;display:block}
 .ringbox .sub2{font-size:13.5px;color:var(--muted);margin:10px auto 0;padding-top:12px;border-top:1px solid var(--line);max-width:280px}
 .ringbox .sub2 b{color:var(--ink)}
 
+/* link from an agenda to its governance practice */
+.gov-link{background:var(--paper2);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.gov-link .gk{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);margin:0 0 10px}
+.gov-link .gb{display:flex;flex-wrap:wrap;gap:8px}
+.gov-link .btn{min-height:38px;padding:8px 14px;font-size:14px;text-align:left}
+.drawer:not(.on){box-shadow:none;visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+.drawer.on{visibility:visible}
+
+/* Holding Ground opens as its own sheet over the tracker */
+.hg-open-btn{margin-top:28px;background:#FFD97A;color:#123E2E}
+.hg-open-btn:hover{background:#FFE6A3}
+.hg-sheet{position:fixed;inset:0;z-index:100;background:#F6F5F0;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s;box-shadow:-30px 0 80px rgba(0,0,0,.18)}
+.hg-sheet.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.hg-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px;border-bottom:1px solid var(--line);background:rgba(246,245,240,.94);backdrop-filter:blur(12px)}
+.hg-bar b{display:block;font-size:16px;color:var(--pine)}
+.hg-bar span{font-size:13px;color:var(--muted)}
+.hg-bar .btn{min-height:40px;padding:8px 16px;font-size:14px;white-space:nowrap}
+.hg-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:640px){.hg-bar{padding:8px 14px}.hg-bar span{display:none}.hg-bar .btn{font-size:13px;padding:6px 12px}}
+@media (prefers-reduced-motion:reduce){.hg-sheet,.hg-sheet.on{transition:none}}
+
 </style>
 </head>
 <body>
@@ -403,8 +424,6 @@ footer .flogos img{height:44px;width:auto;display:block}
  </div>
 </section>
 
-
-
 <section id="livability" style="padding-bottom:0">
  <div class="wrap">
   <div class="liv reveal">
@@ -439,7 +458,6 @@ footer .flogos img{height:44px;width:auto;display:block}
 
 <section id="message" class="message" style="margin-top:80px">
  <div class="wrap">
-  <div class="internal" data-internal><span data-icon="lock"></span>Draft for the Mayor's review. Replace with the approved message.</div>
   <span class="kicker">A message from the City Mayor</span>
   <div class="msg" style="margin-top:22px">
    <div class="mark" aria-hidden="true">&ldquo;</div>
@@ -450,9 +468,11 @@ footer .flogos img{height:44px;width:auto;display:block}
      <p>Behind every number is a person. The health worker who walked one more barangay. The teacher who stayed after class. The engineer, the traffic aide and every staff member who stayed late until the work was done. The volunteers who gave weekends they did not owe anyone. And you, the people of Baguio, who never stopped believing in this city.</p>
      <p>This is what I call <strong>open-book service</strong>: we show our work, we own our results, and we invite you in. Read it. Question it. Tell us which numbers matter most to you, and work with us to move them. We will keep this page updated, so you can judge us not by what we say, but by what we do.</p>
      <p>Baguio was here long before any of us held office, and it will be here long after. This work did not begin with us, and it will not end with us. Every generation of Baguio has added to what it was given, and ours will hand it on stronger: greener, fairer and more open than we found it, with a clear record for those who follow.</p>
+     <p>So that this work can continue, we have written down what we learned along the way, what worked and what was hard, in <strong>Holding Ground</strong>: a field guide for whoever serves next, in Baguio or anywhere.</p>
      <p class="close">We do the hard work. We do it in the open. And we do it together. That is who we are. That is Baguio.</p>
     </blockquote>
     <div class="by"><span class="line" aria-hidden="true"></span><div><b>Benjamin B. Magalong</b><span>City Mayor of Baguio</span></div></div>
+    <button type="button" class="btn hg-open-btn" id="hg-open"><span>Open Holding Ground</span><span aria-hidden="true">&rarr;</span></button>
    </div>
   </div>
  </div>
@@ -550,6 +570,7 @@ footer .flogos img{height:44px;width:auto;display:block}
  </div>
 </section>
 
+
 <section id="update" class="band">
  <div class="wrap">
   <div class="sec-head reveal">
@@ -591,6 +612,546 @@ footer .flogos img{height:44px;width:auto;display:block}
  </div>
 </footer>
 
+<div class="hg-sheet" id="hg-sheet" role="dialog" aria-modal="true" aria-labelledby="hg-sheet-title" aria-hidden="true">
+ <div class="hg-bar">
+  <div><b id="hg-sheet-title">Holding Ground</b><span>A field guide to governance, from Baguio</span></div>
+  <button type="button" class="btn btn-line" id="hg-close"><span aria-hidden="true">&larr;</span> Back to the 7-Point Agenda</button>
+ </div>
+ <div class="hg-scroll" id="hg-scroll"><div id="hg-root"></div></div>
+</div>
+<template id="hg-tpl">
+<style>
+:host{display:block;
+  --bg:#F6F5F0; --ink:#13201A; --mute:#5E6B64; --hair:#E2E3DB;
+  --g:#2E7D4E; --gd:#123E2E; --gs:#E5F0E7; --gl:#CDE3D3;
+  --y:#E0A82E; --yt:#FBEBC0; --ym:#FFD97A;
+  --p:#B4486E; --pt:#F7D9E2; --pm:#EFB3C6;
+  --r:28px; --max:1140px;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+:host{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;text-align:left}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--g)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:10px;z-index:90;background:var(--gd);color:#fff;padding:8px 14px;border-radius:10px}
+.skip:focus{left:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+mark{background:linear-gradient(transparent 58%,var(--ym) 58%);color:inherit;padding:0 2px}
+
+/* floating pill nav */
+.pillnav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(0,0,0,.06);border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 8px 30px rgba(23,54,40,.08);max-width:calc(100% - 24px)}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--gd);color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;display:grid;place-items:center;text-decoration:none;flex:0 0 auto}
+.pillnav nav{overflow-x:auto;scrollbar-width:none}
+.pillnav nav::-webkit-scrollbar{display:none}
+.pillnav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.pillnav a:not(.mark){display:block;padding:7px 13px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
+.pillnav a:not(.mark):hover,.pillnav a.on{background:var(--gs);color:var(--gd)}
+
+/* type */
+section{padding:120px 0;scroll-margin-top:70px;position:relative}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.02;color:var(--gd)}
+h1{font-size:clamp(64px,11vw,150px);font-weight:300}
+h1 b{font-weight:700;color:var(--g)}
+h2{font-size:clamp(34px,4.8vw,58px);font-weight:300}
+h2 .soft{color:var(--mute)}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.eyebrow{font-size:14px;font-weight:600;color:var(--g);margin:0 0 18px;display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--y);display:inline-block}
+.lede{font-size:19px;color:var(--mute);max-width:680px;margin:16px 0 0}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0}
+.tint-y{background:var(--yt)}
+.tint-p{background:var(--pt)}
+.sec-head{display:grid;grid-template-columns:76px 1fr;gap:12px;margin-bottom:40px}
+.sec-head .no{font-size:14px;font-weight:600;color:var(--g);padding-top:16px;border-top:2px solid var(--gd);height:fit-content}
+
+/* hero */
+.hero{padding:170px 0 210px;overflow:hidden;background:radial-gradient(700px 380px at 88% 8%,var(--yt) 0,transparent 70%),radial-gradient(600px 360px at 6% 30%,var(--pt) 0,transparent 70%),var(--bg)}
+.intro{font-size:clamp(20px,2.2vw,26px);font-weight:300;max-width:760px;margin:26px 0 44px;line-height:1.45}
+.ask{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:12px;position:relative;z-index:2}
+.role{text-align:left;background:#fff;border:1.5px solid var(--hair);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.role:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(23,54,40,.08)}
+.role svg{width:30px;height:30px}
+.role b{font-size:17px;color:var(--gd)}
+.role span{font-size:13.5px;color:var(--mute);line-height:1.35}
+.role[aria-checked="true"]{border-color:var(--gd);background:var(--gd)}
+.role[aria-checked="true"] b,.role[aria-checked="true"] span{color:#fff}
+.role[aria-checked="true"] svg *{stroke:var(--ym)}
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:160px}
+
+/* field kit */
+.kit-sec{background:#E7F0EA;padding-top:60px}
+.tabs,.vtabs{display:inline-flex;gap:4px;background:#fff;border-radius:999px;padding:5px;margin:0 0 26px;flex-wrap:wrap}
+.tabs button,.vtabs button{border:0;background:none;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:600;color:var(--mute)}
+.tabs button[aria-selected="true"],.vtabs button[aria-selected="true"]{background:var(--gd);color:#fff}
+.kit{display:grid;grid-template-columns:1.15fr 1fr;grid-template-areas:"know practice" "know watch" "say say";gap:16px}
+.kc{background:#fff;border-radius:var(--r);padding:28px 30px}
+.kc h3{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.kc h3 i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.kc ul{margin:0;padding:0;list-style:none}
+.kc li{padding:11px 0;border-top:1px solid var(--hair);font-size:16px}
+.kc li:first-child{border-top:0;padding-top:0}
+.k-know{grid-area:know}.k-practice{grid-area:practice}.k-watch{grid-area:watch}.k-say{grid-area:say;background:var(--gd);color:#fff}
+.k-watch{background:var(--pt)}
+.k-practice li{display:flex;gap:12px;align-items:flex-start}
+.k-practice input{width:20px;height:20px;accent-color:var(--g);margin:3px 0 0;flex:0 0 auto}
+.k-practice label{cursor:pointer}
+.k-say h3{color:#fff}
+.k-say .lines{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.k-say blockquote{margin:0;background:rgba(255,255,255,.08);border-radius:18px;padding:18px 20px;font-size:18px;font-weight:300;line-height:1.45;position:relative}
+.k-say blockquote::before{content:"\201C";position:absolute;left:14px;top:-12px;font-size:56px;color:var(--y);line-height:1}
+.k-say .copy{margin-top:10px;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+
+/* lessons */
+.pillars{display:flex;gap:18px;flex-wrap:wrap;margin:-10px 0 24px;font-size:14px;color:var(--mute)}
+.pillars span{display:inline-flex;align-items:center;gap:8px}
+.pillars i{width:10px;height:10px;border-radius:50%}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{position:relative;text-align:left;border:0;border-radius:24px;padding:22px 20px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 40px rgba(23,54,40,.12)}
+.tile .ring{width:44px;height:44px;border-radius:50%;padding:3px;display:grid;place-items:center}
+.tile .ring span{width:100%;height:100%;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--gd)}
+.tile.seen .ring{background:var(--hair)!important}
+.tile b{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.22;color:var(--gd)}
+.tile small{font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tile small::before{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.tile.first{grid-column:span 2;background:var(--gd)}
+.tile.first b{color:#fff;font-size:26px;font-weight:300}
+.tile.first small{color:var(--gl)}
+
+/* two versions */
+.compare{position:relative;height:320px;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(23,54,40,.08);user-select:none}
+.side{position:absolute;inset:0;padding:44px 52px;display:flex;flex-direction:column;justify-content:center}
+.side .lab{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+.side h4{margin:0 0 12px;font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.15;max-width:520px}
+.side p{margin:0;font-size:17px;max-width:520px}
+.easy{background:#F4F2EC;color:#8B8F86}
+.easy .lab{color:#A3A69C}
+.easy h4{color:#8B8F86}
+.honest{background:var(--gd);color:#E7F0EA;clip-path:inset(0 0 0 50%)}
+.honest .lab{color:var(--ym)}
+.honest h4{color:#fff}
+.honest .inner{margin-left:auto;text-align:left;max-width:520px}
+.easy .inner{max-width:420px}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
+.handle span{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.handle span::before,.handle span::after{content:"";position:absolute;top:50%;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-top:-6px}
+.handle span::before{left:9px;border-right:7px solid var(--gd)}
+.handle span::after{right:9px;border-left:7px solid var(--gd)}
+#v-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+#v-range:focus-visible + *{outline:none}
+.compare:focus-within{outline:3px solid var(--y);outline-offset:3px}
+
+/* flags */
+.flags-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.sec-head.stack{grid-template-columns:76px 1fr}
+.flag-progress{display:flex;gap:5px;margin-top:26px;flex-wrap:wrap}
+.flag-progress i{width:22px;height:6px;border-radius:6px;background:var(--hair)}
+.flag-progress i.g{background:var(--g)}.flag-progress i.r{background:var(--p)}.flag-progress i.now{background:var(--y)}
+.flag-stage{position:relative;min-height:400px}
+.fcard{background:#fff;border-radius:var(--r);padding:36px;box-shadow:0 20px 50px rgba(23,54,40,.1);position:relative;z-index:2;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.flag-stage::before,.flag-stage::after{content:"";position:absolute;left:18px;right:18px;top:14px;height:100%;max-height:330px;border-radius:var(--r);background:#fff;opacity:.6;transform:rotate(2deg);z-index:0}
+.flag-stage::after{left:30px;right:30px;top:26px;opacity:.35;transform:rotate(-2deg)}
+.fcard .n{font-size:13px;color:var(--mute);font-weight:600}
+.fcard p.t{font-size:clamp(22px,2.4vw,28px);font-weight:300;line-height:1.3;letter-spacing:-.01em;margin:14px 0 28px;color:var(--gd)}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fbtns button{border:0;border-radius:18px;padding:16px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px}
+.fbtns .g{background:var(--gs);color:var(--gd)}
+.fbtns .r{background:var(--pt);color:#8A2D4E}
+.fbtns button:hover{filter:brightness(.97)}
+.flag{width:14px;height:16px;position:relative;display:inline-block}
+.flag::before{content:"";position:absolute;left:0;top:0;width:2px;height:16px;background:currentColor}
+.flag::after{content:"";position:absolute;left:2px;top:1px;width:11px;height:8px;background:currentColor;clip-path:polygon(0 0,100% 0,75% 50%,100% 100%,0 100%)}
+.verdict{border-radius:18px;padding:18px 20px;margin-top:6px}
+.verdict.ok{background:var(--gs)}.verdict.no{background:var(--yt)}
+.verdict b{display:block;margin-bottom:4px;color:var(--gd)}
+.verdict p{margin:0;font-size:15.5px}
+.fnext{margin-top:16px;border:0;background:var(--gd);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600}
+.fdone h3{font-size:30px;font-weight:300;margin:6px 0 14px}
+.fdone ul{list-style:none;padding:0;margin:0 0 18px;max-height:220px;overflow:auto}
+.fdone li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--hair);font-size:14.5px}
+.fdone li i{flex:0 0 10px;height:10px;border-radius:50%;margin-top:7px}
+
+/* words */
+.search input{width:100%;max-width:520px;border:0;border-radius:999px;padding:16px 22px;font:inherit;font-size:16px;background:#fff;box-shadow:0 2px 12px rgba(194,85,122,.08)}
+.search input:focus{outline:none;box-shadow:0 0 0 3px var(--pm)}
+.words{columns:3 280px;column-gap:16px;margin-top:26px}
+.word{break-inside:avoid;background:#fff;border-radius:20px;padding:18px 20px;margin:0 0 16px}
+.word b{display:block;color:var(--gd);margin-bottom:4px}
+.word p{margin:0;font-size:15px;color:var(--mute)}
+.none{color:var(--mute)}
+
+/* about */
+.about .quote{font-size:clamp(30px,4.6vw,56px);font-weight:300;letter-spacing:-.03em;line-height:1.1;color:var(--gd);margin:0 0 70px;max-width:900px}
+.about .quote span{display:block;font-size:14px;letter-spacing:0;color:var(--mute);margin-top:14px;font-weight:400}
+.about-cols{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.about-cols p{font-size:16.5px;color:#39443E}
+.sources{margin:14px 0 0;padding-left:20px;font-size:13.5px;color:var(--mute)}
+.sources li{margin:0 0 8px}
+.sources a{color:var(--gd);text-decoration:none;font-weight:600}
+.sources a:hover{text-decoration:underline}
+.sources li.hl{background:var(--ym);border-radius:6px}
+.foot{border-top:1px solid var(--hair);padding:26px 0;font-size:13px;color:var(--mute)}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* story viewer */
+.story{position:fixed;inset:0;z-index:60;background:rgba(10,22,16,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.story[hidden]{display:none}
+.story-box{position:relative;width:min(460px,100%);height:min(800px,calc(100vh - 40px));border-radius:30px;overflow:hidden;display:flex;flex-direction:column;outline:none;animation:rise .35s cubic-bezier(.2,.8,.2,1);transition:background .35s}
+@keyframes rise{from{transform:translateY(30px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.bars{display:flex;gap:4px;padding:16px 18px 0;position:relative;z-index:3}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i b{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.bars i.done b{width:100%}
+.st-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 0;position:relative;z-index:3;color:rgba(255,255,255,.85);font-size:13px;font-weight:600}
+.st-x{border:0;background:rgba(255,255,255,.16);color:#fff;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1}
+.st-frame{flex:1;padding:26px 28px 20px;display:flex;flex-direction:column;justify-content:center;color:#fff;position:relative;z-index:1;overflow-y:auto;animation:fadein .3s}
+@keyframes fadein{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.st-frame .k{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin:0 0 16px}
+.st-frame h2{color:#fff;font-size:34px;font-weight:600;margin:0 0 18px;letter-spacing:-.025em}
+.st-frame .big{font-size:23px;font-weight:300;line-height:1.4;margin:0}
+.st-frame ul{list-style:none;margin:0;padding:0}
+.st-frame li{font-size:16.5px;line-height:1.45;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
+.st-frame li:first-child{border-top:0}
+.st-frame sup a{color:inherit;opacity:.75;font-size:11px;text-decoration:none;margin-left:3px}
+.st-frame .place{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0 0 14px}
+.st-frame .line{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:20px;font-weight:600}
+.st-frame .rolepick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.st-frame .rolepick button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.st-frame .rolepick button[aria-pressed="true"]{background:#fff;color:var(--gd)}
+.tap{position:absolute;top:90px;bottom:80px;width:30%;border:0;background:none;z-index:2;padding:0}
+.tap.prev{left:0}.tap.next{right:0}
+.tap:focus-visible{outline:none}
+.st-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px 20px;position:relative;z-index:3}
+.st-btn{border:0;background:#fff;color:var(--gd);border-radius:999px;padding:11px 20px;font-weight:600;font-size:14.5px}
+.st-btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.st-btn[disabled]{opacity:.35;cursor:default}
+.st-hint{font-size:12px;color:rgba(255,255,255,.65);text-align:center}
+
+/* responsive */
+@media (max-width:980px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .kit{grid-template-columns:1fr;grid-template-areas:"know" "practice" "watch" "say"}
+  .flags-grid,.about-cols{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  section{padding:84px 0}
+  .wrap{padding:0 20px}
+  .hero{padding:120px 0 170px}
+  .roles{grid-template-columns:1fr}
+  .role{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
+  .role div{display:flex;flex-direction:column;gap:2px}
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  .sec-head .no{width:52px;padding-top:10px}
+  .tiles{grid-template-columns:1fr}
+  .tile{min-height:150px}
+  .tile.first{grid-column:auto}
+  .k-say .lines{grid-template-columns:1fr}
+  .kc{padding:22px 22px}
+  .compare{height:400px}
+  .side{padding:28px 24px;justify-content:flex-start;padding-top:40px}
+  .honest .inner{margin-left:0;padding-left:0}
+  .fcard{padding:26px 22px}
+  .story{padding:0}
+  .story-box{width:100%;height:100vh;height:100dvh;border-radius:0}
+  .pillnav a:not(.mark){padding:7px 10px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.easy .inner{max-width:42%}
+.honest .inner{max-width:42%;margin-left:auto}
+.vswitch{display:none}
+@media (max-width:640px){
+  .easy .inner,.honest .inner{max-width:100%}
+  .handle,#v-range{display:none}
+  .vswitch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border-radius:16px;padding:5px;margin:0 0 12px}
+  .vswitch button{border:0;background:none;border-radius:12px;padding:10px;font-weight:600;font-size:14px;color:var(--mute)}
+  .vswitch button[aria-pressed="true"]{background:var(--gd);color:#fff}
+  .vtabs{display:flex;overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+  .vtabs button{white-space:nowrap}
+}
+.role div{display:flex;flex-direction:column;gap:4px}
+.st-frame .k{color:var(--acc,#CFE2D6);opacity:1}
+.bars i b{background:var(--acc,#fff)}
+.bars i.done b{background:#fff}
+
+/* ===== v3: open, less boxy ===== */
+.tint-y{background:linear-gradient(180deg,var(--bg) 0,var(--yt) 22%,var(--yt) 78%,var(--bg) 100%)}
+.tint-p{background:linear-gradient(180deg,var(--bg) 0,var(--pt) 22%,var(--pt) 78%,var(--bg) 100%)}
+.kit-sec{background:linear-gradient(180deg,#E7F0EA 0,var(--bg) 100%)}
+.soft{color:var(--mute)}
+
+/* wheel */
+.wheel-wrap{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:56px;align-items:center}
+#wheel{width:100%;height:auto;overflow:visible}
+.seg{cursor:pointer;outline:none}
+.seg path{transition:transform .35s cubic-bezier(.2,.8,.2,1),fill .25s}
+.seg text{pointer-events:none;font-family:var(--sans);font-weight:600;font-size:14.5px;fill:var(--gd);transition:fill .25s}
+.seg:hover path,.seg:focus-visible path,.seg.on path{fill:var(--gd)}
+.seg:hover text,.seg:focus-visible text,.seg.on text{fill:#fff}
+.seg:focus-visible path{stroke:var(--y);stroke-width:3}
+.seg .dot{transition:opacity .3s}
+.hub text{font-family:var(--sans);fill:#fff;text-anchor:middle}
+.wheel-list{list-style:none;margin:0;padding:0;counter-reset:w}
+.wheel-list li{counter-increment:w;border-top:1px solid var(--hair)}
+.wheel-list li:last-child{border-bottom:1px solid var(--hair)}
+.wheel-list button{width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;border:0;background:none;text-align:left;padding:14px 4px;transition:background .2s,padding .2s}
+.wheel-list button::before{content:counter(w,decimal-leading-zero);font-size:12px;font-weight:600;color:var(--mute)}
+.wheel-list b{font-size:19px;font-weight:600;color:var(--gd);letter-spacing:-.01em}
+.wheel-list span{font-size:14px;color:var(--mute)}
+.wheel-list button:hover{background:linear-gradient(90deg,var(--gs),transparent);padding-left:14px}
+.wheel-list .seen b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--y);margin-left:8px;vertical-align:middle}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:55}
+.drawer[hidden]{display:none}
+.d-scrim{position:absolute;inset:0;background:rgba(10,22,16,.38);animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.d-panel{position:absolute;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);overflow-y:auto;padding:56px 56px 60px;box-shadow:-30px 0 80px rgba(10,22,16,.18);animation:slidein .4s cubic-bezier(.2,.8,.2,1);outline:none}
+@keyframes slidein{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.d-x{position:absolute;top:18px;right:18px;border:0;background:var(--gs);color:var(--gd);width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1}
+.d-kick{font-size:13px;font-weight:600;color:var(--g);display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.d-kick::before{content:"";width:22px;height:2px;background:var(--y)}
+.d-panel h2{font-size:clamp(40px,5vw,56px);margin:0 0 14px}
+.d-def{font-size:21px;font-weight:300;line-height:1.45;margin:0 0 36px;color:var(--ink)}
+.d-sec{margin:0 0 34px}
+.d-sec h3{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.d-sec ul{list-style:none;margin:0;padding:0}
+.d-sec li{position:relative;padding:10px 0 10px 26px;font-size:16px;border-top:1px solid var(--hair)}
+.d-sec li:first-child{border-top:0}
+.d-sec li::before{content:"";position:absolute;left:4px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--gl)}
+.d-sec.did li::before{background:var(--g)}
+.d-sec.hard{background:var(--pt);margin-left:-20px;margin-right:-20px;padding:22px 20px 12px;border-radius:22px}
+.d-sec.hard li{border-color:rgba(180,72,110,.18)}
+.d-sec.hard li::before{background:var(--p)}
+.d-sec.rep li::before{background:var(--y)}
+.d-sec.avoid li::before{background:transparent;border:2px solid var(--p);width:7px;height:7px}
+.d-sec sup a{font-size:11px;color:var(--g);text-decoration:none;margin-left:2px;font-weight:600}
+.d-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.d-q{border-left:3px solid var(--y);padding:4px 0 4px 18px;font-size:19px;font-weight:300;line-height:1.45;margin:0 0 30px}
+.d-q b{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.d-links{display:flex;gap:8px;flex-wrap:wrap}
+.d-links button{border:1px solid var(--hair);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--gd)}
+.d-links button:hover{border-color:var(--gd)}
+.d-nav{display:flex;justify-content:space-between;margin-top:40px;padding-top:20px;border-top:1px solid var(--hair)}
+.link-btn{border:0;background:none;color:var(--g);font-weight:600;font-size:14.5px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+
+/* review */
+.review{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
+.focus .when{font-size:13px;font-weight:600;color:var(--mute)}
+.focus h3{font-size:clamp(40px,5vw,64px);font-weight:300;letter-spacing:-.03em;margin:6px 0 10px;line-height:1}
+.focus h3 b{font-weight:700;color:var(--g)}
+.focus .ins{font-size:19px;font-weight:300;line-height:1.5;margin:0 0 22px;max-width:620px}
+.focus .q{font-size:22px;font-weight:600;color:var(--gd);line-height:1.35;margin:0 0 16px;max-width:620px}
+.focus textarea{width:100%;min-height:120px;border:0;border-bottom:2px solid var(--gd);background:transparent;font:inherit;font-size:17px;padding:10px 2px;resize:vertical;color:var(--ink)}
+.focus textarea:focus{outline:none;border-bottom-color:var(--y)}
+.focus .row{display:flex;gap:16px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.btn-d{border:0;background:var(--gd);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px}
+.btn-d:hover{background:var(--g)}
+.focus .switch{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 0}
+.focus .switch button{border:1px solid rgba(23,54,40,.18);background:transparent;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--gd)}
+.focus .switch button[aria-pressed="true"]{background:var(--gd);color:#fff;border-color:var(--gd)}
+.decide h3{font-size:22px;font-weight:600;margin:0 0 4px}
+.small-note{font-size:14px;color:var(--mute);margin:0 0 14px}
+.decide ol{list-style:none;margin:0;padding:0}
+.decide li{border-top:1px solid rgba(23,54,40,.14)}
+.decide label{display:flex;gap:12px;padding:11px 0;cursor:pointer;font-size:15.5px;align-items:flex-start}
+.decide input{width:19px;height:19px;accent-color:var(--g);margin:2px 0 0;flex:0 0 auto}
+.decide label span b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.decide .count{font-size:14px;color:var(--gd);font-weight:600;margin:12px 0 0}
+.history{margin-top:64px}
+.history h3{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--gd)}
+.timeline li{position:relative;padding:0 0 22px 18px}
+.timeline li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--y);border:2px solid var(--gd)}
+.timeline .d{font-size:13px;color:var(--mute);font-weight:600}
+.timeline .b{font-weight:700;color:var(--gd)}
+.timeline p{margin:4px 0 0;white-space:pre-wrap;max-width:720px}
+.timeline .del{border:0;background:none;color:var(--mute);font-size:12.5px;text-decoration:underline;padding:0;margin-left:10px}
+.hist-actions{display:flex;gap:18px;margin-top:4px}
+
+/* field kit: open columns instead of boxes */
+.kit{grid-template-columns:1.1fr 1fr 1fr;grid-template-areas:"know practice watch" "say say say";gap:0 44px}
+.kc{background:transparent!important;border-radius:0;padding:22px 0 0;border-top:2px solid var(--gd)}
+.k-watch{border-top-color:var(--p)}
+.k-practice{border-top-color:var(--y)}
+.k-say{margin-top:46px;background:var(--gd)!important;border-radius:36px 36px 36px 8px;padding:34px 36px;border-top:0}
+.kc li{border-top-color:rgba(23,54,40,.12)}
+
+/* lessons: an index, not tiles */
+.tiles{grid-template-columns:1fr 1fr;gap:0 48px}
+.tile,.tile.first{grid-column:auto;background:transparent;border-radius:0;min-height:0;padding:20px 8px;border-top:1px solid rgba(23,54,40,.14);flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;transform:none!important;box-shadow:none!important}
+.tile:hover{background:linear-gradient(90deg,var(--gs),transparent 80%)}
+.tile .ring{flex:0 0 auto;width:46px;height:46px}
+.tile.first b,.tile b{color:var(--gd);font-size:20px;font-weight:500;flex:1}
+.tile small,.tile.first small{color:var(--mute);white-space:nowrap}
+
+@media (max-width:980px){
+  .wheel-wrap,.review{grid-template-columns:1fr;gap:36px}
+  #wheel{max-width:520px;margin:0 auto}
+  .kit{grid-template-columns:1fr;grid-template-areas:"know" "practice" "watch" "say";gap:30px}
+  .tiles{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .d-panel{padding:60px 22px 40px}
+  .d-two{grid-template-columns:1fr;gap:0}
+  .d-sec.hard{margin-left:-8px;margin-right:-8px;padding:18px 14px 8px}
+  .seg text{font-size:18px}
+  .k-say{padding:26px 22px}
+  .tile small{display:none}
+}
+
+/* v4: tools, one-column about */
+.about-cols{grid-template-columns:1fr;max-width:760px}
+.kit{grid-template-areas:"know practice watch"}
+.tool-feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;margin-bottom:56px}
+.tf-kick{font-size:13px;font-weight:600;color:var(--g);display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.tf-kick::before{content:"";width:22px;height:2px;background:var(--y)}
+.tf-text h3{font-size:clamp(26px,3vw,36px);font-weight:300;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+.tf-text p{font-size:17px;color:var(--ink);margin:0 0 22px}
+.tf-text .btn-d{display:inline-block;text-decoration:none}
+.tf-frame{position:relative;border-radius:22px 22px 22px 6px;overflow:hidden;box-shadow:0 24px 60px rgba(23,54,40,.16);background:#fff;height:520px;transform:rotate(.6deg)}
+.tf-frame iframe{width:100%;height:100%;border:0;display:block}
+.tool-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.tool-links li{border-top:1px solid rgba(23,54,40,.16)}
+.tool-links a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 4px;text-decoration:none;color:var(--ink);transition:padding .2s,background .2s}
+.tool-links a:hover{padding-left:14px;background:linear-gradient(90deg,rgba(255,255,255,.6),transparent)}
+.tool-links b{font-size:17.5px;color:var(--gd);font-weight:600}
+.tool-links span{grid-column:1;font-size:14.5px;color:var(--mute)}
+.tool-links i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:20px;color:var(--g)}
+@media (max-width:980px){.tool-feature{grid-template-columns:1fr;gap:28px}.tf-frame{height:460px;transform:none}.tool-links{grid-template-columns:1fr}}
+@media (max-width:980px){.kit{grid-template-areas:"know" "practice" "watch"}}
+.tf-wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px;margin:0;color:var(--mute);font-size:15px}
+.tf-frame iframe{position:relative;z-index:1;background:transparent}
+
+/* chapter opener inside the agenda page */
+.hero{padding:120px 0 190px}
+.chapnav{display:flex;flex-wrap:wrap;gap:6px;margin:34px 0 0}
+.chapnav button{border:1px solid rgba(18,62,46,.18);background:rgba(255,255,255,.6);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--gd)}
+.chapnav button:hover{background:#fff;border-color:var(--gd)}
+
+</style>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">The practice behind the results</p>
+      <h1>Holding <b>Ground</b></h1>
+      <p class="intro">Baguio's results did not happen by accident. Behind them are <mark>practices</mark> any community can learn: how to decide, deliver and check its own work. These are the lessons, for whoever you are.</p>
+      <p class="ask">Start as</p>
+      <div class="roles" id="roles" role="radiogroup" aria-label="Choose who you are"></div>
+      <div class="chapnav" id="chapnav" aria-label="In this chapter">
+        <button type="button" data-go="blocks">Building blocks</button><button type="button" data-go="review">Monthly review</button><button type="button" data-go="kit">Field kit</button><button type="button" data-go="lessons">Lessons</button>
+      </div>
+    </div>
+    <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220V150c80-20 160-70 250-60s150 60 240 50 140-80 230-90 160 40 250 40 150-60 240-70 150 20 230 40v160z" fill="#E5F0E7"/><path d="M0 220v-40c110-10 200-50 300-40s170 40 270 30 160-50 260-50 170 40 280 40 200-40 330-30v90z" fill="#F3F1E6"/></svg>
+  </section>
+
+  <section id="blocks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">01</span>
+        <div>
+          <h2>The building blocks <span class="soft">of governance.</span></h2>
+          <p class="lede">Eight blocks hold up public trust. Tap one to open its playbook: what it means, what Baguio did, where it got hard, and how to repeat the good and avoid the bad.</p>
+        </div>
+      </div>
+      <div class="wheel-wrap">
+        <svg id="wheel" viewBox="-270 -270 540 540" role="group" aria-label="The eight building blocks of governance"></svg>
+        <ol class="wheel-list" id="wheel-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" class="tint-y">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">02</span>
+        <div>
+          <h2>Come back to this.</h2>
+          <p class="lede">A ten-minute review for leaders, once a month. Each month brings a new focus and one question to sit with. Write down what you notice, and over time this page becomes your own record.</p>
+        </div>
+      </div>
+      <div class="review">
+        <div class="focus" id="focus"></div>
+        <div class="decide">
+          <h3>Before you decide</h3>
+          <p class="small-note">Eight questions to ask before any major decision, one for each building block.</p>
+          <ol id="decide"></ol>
+          <button type="button" class="link-btn" id="decide-reset">Clear for the next decision</button>
+        </div>
+      </div>
+      <div class="history" id="history"></div>
+    </div>
+  </section>
+
+  <section id="kit" class="kit-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">03</span>
+        <div>
+          <h2>Your field kit.</h2>
+          <p class="lede" id="kit-lede">What you need to know, what to practice, and what to watch for.</p>
+        </div>
+      </div>
+      <div class="tabs" id="kit-tabs" role="tablist" aria-label="Field kit for"></div>
+      <div class="kit" id="kit-body"></div>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">04</span>
+        <div>
+          <h2>Sixteen lessons. <span class="soft">One minute each.</span></h2>
+          <p class="lede">Each lesson is a short story: the idea, what Baguio did, how it looks elsewhere in the world, and what you can practice. Tap to play.</p>
+        </div>
+      </div>
+      <div class="pillars" id="pillars"></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <p class="quote">&ldquo;Public office is a public trust.&rdquo;<span>1987 Philippine Constitution, Article XI, Section 1</span></p>
+      <div class="about-cols"><div>
+        <h3>About Holding Ground</h3>
+        <p>These lessons draw on Baguio's public record and lessons I learned over the last years. They are written to work anywhere, for the public servants who do this work every day and for everyone they serve.</p>
+        <p class="fine">Your notes and choices stay in your browser. Nothing is sent anywhere.</p>
+      </div></div>
+    </div>
+  </section>
+<div class="drawer" id="drawer" hidden>
+  <div class="d-scrim" data-dclose></div>
+  <aside class="d-panel" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1">
+    <button type="button" class="d-x" data-dclose aria-label="Close">&times;</button>
+    <div id="d-body"></div>
+  </aside>
+</div>
+
+<div class="story" id="story" role="dialog" aria-modal="true" aria-labelledby="st-title" hidden>
+  <div class="story-box" tabindex="-1">
+    <div class="bars" id="st-bars"></div>
+    <div class="st-top">
+      <span id="st-meta"></span>
+      <button type="button" class="st-x" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="st-frame" id="st-frame"></div>
+    <button type="button" class="tap prev" id="st-prev" aria-label="Previous"></button>
+    <button type="button" class="tap next" id="st-next" aria-label="Next"></button>
+    <div class="st-foot">
+      <button type="button" class="st-btn ghost" id="st-back">Back</button>
+      <span class="st-hint" id="st-hint"></span>
+      <button type="button" class="st-btn" id="st-fwd">Next</button>
+    </div>
+  </div>
+</div>
+
+</template>
+
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle">
  <div class="dh"><button class="x" id="dClose" aria-label="Close"><span data-icon="x"></span></button><span class="kicker" id="dKick"></span><h3 id="dTitle"></h3><p id="dSub"></p></div>
@@ -603,7 +1164,7 @@ window.ICONS={"1":"<svg stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\"
 
 </script>
 <script>
-window.TRACKER={"asOf": "2026-11-30", "source": "Baguio_7-Point_Agenda_Tracker.xlsx", "agendas": [{"no": 1, "name": "Environment, Land Use & Energy", "definition": "Ensuring the protection, conservation, and expansion of natural resources and land cover through the proper and rational use of land, while restoring and enhancing existing green spaces and blue assets, such as forests, parks, rivers, and other natural water resources.", "b": 3, "s": 1, "e": 5, "basis": "Feeds livability's environmental quality dimension directly: canopy cover, air quality, and waste management are measured components of the Livability Index itself."}, {"no": 2, "name": "Climate & Disaster Resilience", "definition": "Supporting the national goal of reducing greenhouse gas (GHG) emissions by strengthening climate change adaptation and mitigation programs, relocating communities exposed to hazards to safer areas, promoting planning based on potential disaster scenarios, and integrating nature-based solutions to address environmental and climate-related challenges.", "b": 3, "s": 2, "e": 3, "basis": "Protects every other pillar's gains from being erased by the next disaster; a livable barangay today is not livable if it floods or collapses tomorrow."}, {"no": 3, "name": "Urban Regeneration", "definition": "Promoting equal opportunities and inclusive participation for all, regardless of gender or social circumstances, while improving the health and well-being of residents and expanding access to and coverage of essential basic services.", "b": 5, "s": 2, "e": 2, "basis": "Operates the Livability Index and Digital Twin that make the impact metric measurable at all, barangay by barangay."}, {"no": 4, "name": "Youth Empowerment", "definition": "Ensuring that young people have access to essential services, addressing the gaps between education and industry needs, expanding access to financial assistance for education, supporting entrepreneurship and innovation through incubation programs, and, most importantly, involving the youth in city decision-making processes.", "b": 1, "s": 5, "e": 0, "basis": "Youth-designed public spaces and innovation programs feed livability's social environment dimension, and build the workforce and civic base the city will depend on long after 2043."}, {"no": 5, "name": "Economic Recovery & Development", "definition": "Creating more opportunities for economic growth, improving livelihood support services, encouraging innovation and competitiveness, and strengthening the creative economy by supporting creative industries and initiatives in recognition of the city’s identity as a Creative City.", "b": 1, "s": 4, "e": 0, "basis": "Livability's economic opportunity dimension is scored directly off this pillar's results."}, {"no": 6, "name": "Smart City Management", "definition": "Strengthening the city’s technology infrastructure, improving real-time environmental data collection, implementing the smart mobility plan, expanding city-wide connectivity, and engaging academic institutions in smart city research and innovation.", "b": 1, "s": 1, "e": 1, "basis": "Provides the real-time data infrastructure the Livability Index depends on to measure progress at barangay resolution rather than citywide averages."}, {"no": 7, "name": "Good Governance", "definition": "Improving the city’s revenue generation and financial management, encouraging volunteerism and public participation, promoting transparency, accountability, and the rule of law, and strengthening the capacity of barangay governance.", "b": 1, "s": 2, "e": 1, "basis": "Sound financial management and barangay-level accountability are what let every other pillar's programs actually get funded, implemented, and sustained down to the barangay."}], "vision": {"Livable": "A city that provides a high quality of life through safe communities, healthy environments, resilient infrastructure, accessible public services, efficient mobility, and balanced urban growth within environmental and infrastructure carrying capabilities.", "Inclusive": "A city that promotes equitable access to housing, employment, education, healthcare, social protection, mobility, and public spaces while ensuring meaningful participation of all sectors of society in governance and development.", "Creative": "A city that nurtures innovation, culture, knowledge, entrepreneurship, and the creative economy, building upon its identity as UNESCO Creative City while supporting sustainable economic growth and regional competitiveness."}, "indicators": [{"id": "1.01", "ag": 1, "name": "Increase Resiliency index and rank (DTI-CMCI)", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Rank among HUCs (CMCI resiliency)", "better": "Lower", "base": 15, "baseYear": 2021, "target": 10, "targetYear": 2024, "t1": 19, "t2": 10, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Rank 15th CMCI - Highly Urbanized Cities -2021 Data | Target: Rank 10 (2024) | 2021/22: Rank 19th CMCI - Highly Urbanized Cities | 2023/24: Rank 10th CMCI - Highly Urbanized Cities", "note": null, "srcRow": 3}, {"id": "1.02", "ag": 1, "name": "Gawad Kalasag Ranking as HUC", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Gawad KALASAG level (1 Compliant, 2 Fully Compliant, 3 Beyond Compliant)", "better": "Higher", "base": 2, "baseYear": 2021, "target": 3, "targetYear": 2024, "t1": 1, "t2": 3, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Gawad KALASAG Awardee as \"FULLY COMPLIANT\"-2021 Data | Target: Gawad KALASAG Beyond Compliant (2024) | 2021/22: Gawad KALASAG Awardee as \"COMPLIANT\" | 2023/24: Gawad KALASAG Awardee as \"BEYOND COMPLIANT\"", "note": "Award levels turned into 1 to 3 so they can be compared.", "srcRow": 4}, {"id": "1.03", "ag": 1, "name": "% of properly zoned lands", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of land properly zoned", "better": "Higher", "base": 100, "baseYear": 2020, "target": 100, "targetYear": 2024, "t1": 100, "t2": 100, "t3": null, "t4": null, "pick": "Just Started", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2020 data", "note": null, "srcRow": 5}, {"id": "1.04", "ag": 1, "name": "% decrease in GHG emissions", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "% decrease in GHG emissions from the 2026 baseline", "better": "Higher", "base": null, "baseYear": null, "target": 5, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Making Progress", "vision": "Livable", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Target: At least 5% decrease from 2026 Baseline", "note": "Baseline to be set in 2026.", "srcRow": 6}, {"id": "1.05", "ag": 1, "name": "% decrease of waste ending in landfill", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Tonnes of waste per day to landfill", "better": "Lower", "base": 300, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": 247.361, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Target: 300 tonnes/day | 2025/26: Actual collected garbage for 2025 is 247.361 ton/day. or equivalent to 17.55% waste reduction", "note": "300 tonnes/day was typed in the Target cell; it reads as the baseline, so it was moved. Set the target.", "srcRow": 7}, {"id": "1.06", "ag": 1, "name": "DTI Cities & Municipalities Competitiveness Index (CMCI) Baguio City Ranking", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Rank in CMCI overall (HUCs)", "better": "Lower", "base": null, "baseYear": null, "target": 10, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Target: within the Top 10 ranking", "note": null, "srcRow": 8}, {"id": "1.07", "ag": 1, "name": "Baguio City Voluntary Local Review Rating SDG alignment on nine areas: 2 (Zero Hunger), 3 (Good Health and Well-Being), 4 (Quality Education), 6 (Clean Water and Sanitation), 8 (Decent Work and Economic Growth), 9 (Industry, Innovation, and Infrastructure), 10 (Reduced Inequalities), 11 (Sustainable Cities and Communities), and 13 (Climate Action)", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "SDGs progressing in the VLR (out of 9)", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": 8, "t3": null, "t4": null, "pick": "Making Progress", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: *Voluntary Local Reviews (VLRs) are generally encouraged to be conducted and published every two years, though the exact frequency can vary by local government and national policy. | Target: VLR 2024 Data: 2 (Zero Hunger) - Progressing; 3 (Good Health and Well-Being) - Regressing; 4 (Quality Education) - Progressing; 6 (Clean Water and Sanitation) - Progressing; 8 (Decent Work and Economic Growth) - Progressing; 9 (Industry, Innovation, and Infrastructure) - Progressing; 10 (Reduced Inequalities) - Progressing; 11 (Sustainable Cities and Communities) - Progressing; 13 (Climate Action) - Progressing", "note": "VLR 2024: 8 of 9 SDGs progressing, SDG 3 regressing. These results were in the Target cell. Set the target.", "srcRow": 9}, {"id": "1.08", "ag": 1, "name": "Percentage of barangays untagged as “Brown/Maroon” in the Climate Change & Risk Map(based on CDRA) and improved to at least “Green” (Moderate Risk)", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Barangays tagged Very High Risk (Brown)", "better": "Lower", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Just Started", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Multi-Hazard Risk: Very High Risk (tagged as Brown) - 1 | Target: 54 Barangays tagged as “Brown”; (Very High Risk)", "note": "Baseline says 1 barangay Very High Risk; the target says 54 barangays tagged Brown. These look swapped. Confirm with CDRRMO.", "srcRow": 10}, {"id": "2.01", "ag": 2, "name": "Number of barangays high and very high to flooding, landslides, and earthquakes", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Barangays with high or very high landslide susceptibility", "better": "Lower", "base": 96, "baseYear": 2021, "target": null, "targetYear": 2028, "t1": null, "t2": 96, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Hazard Susceptibility: Landslide Susceptibility: Moderate - 32 Barangays; High - 70 Barangays; Very High - 26; Seismic Susceptibility: High - 29 barangays; Very High - 99 barangays; Flood Susceptibility: Moderate - 127 Barangays; High - 1; DATA LINK: https://docs.google.com/spreadsheets/d/1rzXTkv3X7_iycPfSndAEV_IKqok2OtUV/edit?usp=drive_link&ouid=110260561445133340076&rtpof=true&sd=true | Target: At least 25% per year barangays reduced susceptibility on flood, earthquake and landslide | 2023/24: Hazard Susceptibility: Landslide Susceptibility: Moderate - 32 Barangays; High - 70 Barangays; Very High - 26; Seismic Susceptibility: High - 29 barangays; Very High - 99 barangays; Flood Susceptibility: Moderate - 127 Barangays; High - 1; DATA LINK: https://docs.google.com/spreadsheets/d/1rzXTkv3X7_iycPfSndAEV_IKqok2OtUV/edit?usp=drive_link&ouid=110260561445133340076&rtpof=true&sd=true", "note": "Target is 25% fewer each year; set it as a number. The 2023/24 entry repeats the baseline.", "srcRow": 23}, {"id": "2.02", "ag": 2, "name": "Ensure continuity of government operations even during or after a disaster.", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Continuity of operations plan in place", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: All Disaster and Response Services | Target: Minimize downtime and data loss by having backups, redundancy, and recovery plans in place. | 2023/24: All Disaster and Response Services", "note": "Target is a statement, not a measure.", "srcRow": 24}, {"id": "3.01", "ag": 3, "name": "LSWDO Functionality Level based on DSWD", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "LSWDO functionality level", "better": "Higher", "base": 1, "baseYear": 2021, "target": 2, "targetYear": 2024, "t1": 1, "t2": 2, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: Level 1 - 2021 Data | Target: Level 2 (2024) | 2021/22: Level 1 (2022) | 2023/24: Level 2 (2023)", "note": null, "srcRow": 43}, {"id": "3.02", "ag": 3, "name": "Number of families relocated at Permaculture Socialized Housing Community", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Families relocated", "better": "Higher", "base": 60, "baseYear": 2021, "target": 130, "targetYear": 2024, "t1": 130, "t2": 358, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 60 - 2021 Data | Target: 130 (2024)", "note": null, "srcRow": 44}, {"id": "3.03", "ag": 3, "name": "% increase in income of farmers involved in Community-Supported Agriculture Barangays", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% increase in farmer income", "better": "Higher", "base": 5, "baseYear": 2020, "target": 25, "targetYear": 2024, "t1": 10, "t2": 20, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 5% - 2020 Data | Target: 25% (2024)", "note": null, "srcRow": 45}, {"id": "3.04", "ag": 3, "name": "% increase in production of commodities generated by established agri-based livelihood projects", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% increase in production (average)", "better": "Higher", "base": 5, "baseYear": null, "target": 20, "targetYear": 2024, "t1": 4.7, "t2": 5, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Baseline: 5% (Average) | Target: 20% (Average) | 2021/22: Strawberry-(2.6%); Coffee-12%; Average-4.7% | 2023/24: Strawberry-(60%); Coffee-70%; Average-5%", "note": "Strawberry fell 60% and coffee rose 70% in 2023/24.", "srcRow": 46}, {"id": "3.05", "ag": 3, "name": "Local Health Systems (LHS) – DOH Maturity Level", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "LHS maturity level (1 Organizational, 2 Functional)", "better": "Higher", "base": null, "baseYear": 2021, "target": 2, "targetYear": 2024, "t1": 1, "t2": 2, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2021 Data | Target: 100% Functional | 2021/22: 100% Organizational | 2023/24: 100% Functional", "note": "Levels turned into numbers so they can be compared.", "srcRow": 47}, {"id": "3.06", "ag": 3, "name": "Improvement of the Road Volume to Capacity Ratio within the CBD", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Road volume to capacity ratio, CBD", "better": "Lower", "base": 80.83, "baseYear": 2021, "target": 76.79, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 80.83 (2021) | Target: At least At least 5% reduction from baseline data", "note": "Target computed as a 5% reduction from the baseline. Confirm.", "srcRow": 49}, {"id": "3.07", "ag": 3, "name": "SMART Connectivity", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "SMART connectivity", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": null, "note": "No baseline, target or unit yet.", "srcRow": 50}, {"id": "3.08", "ag": 3, "name": "Increase in water supply volume", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Water supply, cubic meters per day", "better": "Higher", "base": 3815, "baseYear": 2024, "target": 3000, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 3,815 cubic meters daily (5 additional wells in 2024) | Target: 3,000 cubic meters daily (water demand)", "note": "The target (3,000, water demand) is below the baseline (3,815 supply). Check units and what is compared.", "srcRow": 51}, {"id": "4.01", "ag": 4, "name": "Net Enrolment Rate: Kindergarten and Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Net enrolment rate, Kindergarten and Elementary (%)", "better": "Higher", "base": 104.9, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 104.6, "t2": 103.5, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 104.90% - 2021 Data", "note": "A net rate cannot exceed 100%. Check if this is a gross rate.", "srcRow": 63}, {"id": "4.02", "ag": 4, "name": "Net Enrolment Rate: Junior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Net enrolment rate, Junior High School (%)", "better": "Higher", "base": 113.8, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 113, "t2": 111.5, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 113.80% - 2021 Data", "note": "A net rate cannot exceed 100%. Check if this is a gross rate.", "srcRow": 64}, {"id": "4.03", "ag": 4, "name": "Net Enrolment Rate: Senior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Net enrolment rate, Senior High School (%)", "better": "Higher", "base": 87.4, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 91.5, "t2": 93.8, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 87.40% - 2021 Data", "note": null, "srcRow": 65}, {"id": "4.04", "ag": 4, "name": "Completion Rate: Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Completion rate, Elementary (%)", "better": "Higher", "base": 95, "baseYear": 2021, "target": 94, "targetYear": 2024, "t1": 87.5, "t2": 99.86, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 95% - 2021 Data", "note": "Target is below the baseline.", "srcRow": 66}, {"id": "4.05", "ag": 4, "name": "Completion Rate: Junior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Completion rate, Junior High School (%)", "better": "Higher", "base": 100, "baseYear": 2021, "target": 96, "targetYear": 2024, "t1": 92.5, "t2": 92.07, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2021 Data", "note": null, "srcRow": 67}, {"id": "4.06", "ag": 4, "name": "Graduation Rate: Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Graduation rate, Elementary (%)", "better": "Higher", "base": 99.44, "baseYear": 2021, "target": 99, "targetYear": 2024, "t1": 100, "t2": 100, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 99.44% - 2021 Data", "note": null, "srcRow": 68}, {"id": "4.07", "ag": 4, "name": "Graduation Rate: Senior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Graduation rate, Senior High School (%)", "better": "Higher", "base": 100, "baseYear": 2021, "target": 93, "targetYear": 2024, "t1": 88, "t2": 84.13, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2021 Data", "note": null, "srcRow": 69}, {"id": "4.08", "ag": 4, "name": "Exit Assessment: MPS Grade 12 SY 18-19", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Exit assessment MPS, Grade 12 (%)", "better": "Higher", "base": 50.09, "baseYear": 2021, "target": 75, "targetYear": 2024, "t1": 50.09, "t2": 53, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 50.09% - 2021 Data", "note": "The name mentions SY 18-19 while the baseline is 2021.", "srcRow": 70}, {"id": "4.09", "ag": 4, "name": "Dropout Rate: Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Dropout rate, Elementary (%)", "better": "Lower", "base": 0.2, "baseYear": 2021, "target": 0.17, "targetYear": 2024, "t1": 0.35, "t2": 1.3, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 0.20% - 2021 Data", "note": null, "srcRow": 71}, {"id": "4.10", "ag": 4, "name": "Dropout Rate: Junior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Dropout rate, Junior High School (%)", "better": "Lower", "base": 0.95, "baseYear": 2021, "target": 0.93, "targetYear": 2024, "t1": 1.49, "t2": 1.49, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 0.95% - 2021 Data | Target: 0.93%%", "note": "Target was typed as text (0.93%%).", "srcRow": 72}, {"id": "4.11", "ag": 4, "name": "Dropout Rate: Senior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Dropout rate, Senior High School (%)", "better": "Lower", "base": 1.8, "baseYear": 2021, "target": 0.3, "targetYear": 2024, "t1": 1.45, "t2": 1.6, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 1.80% - 2021 Data", "note": null, "srcRow": 73}, {"id": "5.01", "ag": 5, "name": "# of MSMEs capacitated and satisfied with the City’s capacity development programs", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "MSMEs capacitated and satisfied", "better": "Higher", "base": 120, "baseYear": 2021, "target": 200, "targetYear": 2024, "t1": 120, "t2": 150, "t3": null, "t4": null, "pick": "Almost There", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 120 - 2021 data | 2021/22: 120 (2022) | 2023/24: 150 (2023)", "note": null, "srcRow": 83}, {"id": "5.02", "ag": 5, "name": "Increase # of registered MSMEs", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Registered MSMEs", "better": "Higher", "base": 23399, "baseYear": 2021, "target": 24000, "targetYear": 2024, "t1": 22749, "t2": 24349, "t3": null, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 23399 - 2021 data | Target: 24000 (2024 Data)", "note": null, "srcRow": 84}, {"id": "5.03", "ag": 5, "name": "% of MSMEs utilizing e-commerce platform for the sale of their goods", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of MSMEs using e-commerce", "better": "Higher", "base": null, "baseYear": null, "target": 55, "targetYear": 2024, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: *For consolidation as per MITD | Target: 55% (2024)", "note": "Baseline for consolidation by MITD.", "srcRow": 85}, {"id": "5.04", "ag": 5, "name": "Growth rate of the creative economy engaged in e-commerce", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Creative economy enterprises in e-commerce", "better": "Higher", "base": 473, "baseYear": 2024, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 473 *2024 DTI Creative Database", "note": "Target \"3.66\" has no unit. Confirm whether it is a growth %.", "srcRow": 86}, {"id": "5.05", "ag": 5, "name": "Increase in # of Tourist-oriented/related businesses using online platform", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Tourist-oriented businesses using online platforms", "better": "Higher", "base": 222, "baseYear": 2025, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 222 *DTI CPMS 2025", "note": "No target yet.", "srcRow": 87}, {"id": "5.06", "ag": 5, "name": "Increase in # of Tourists using online platform", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Tourists using online platforms", "better": "Higher", "base": 70396, "baseYear": 2023, "target": 300000, "targetYear": 2024, "t1": 270457, "t2": 314597, "t3": null, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 70,396 (til May 2023 only)", "note": "Baseline covers January to May 2023 only.", "srcRow": 88}, {"id": "5.07", "ag": 5, "name": "Annual Receipts from Established LEEs", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Annual receipts from established LEEs (PHP)", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Just Started", "vision": "Inclusive", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Target: MLC – Php 50M; BCCC – Php 10M; Animal Crematorium – Php 1.3M; BCM – Facility Turnover; BCMarket – For Ordinance", "note": "Targets are per enterprise: MLC 50M, BCCC 10M, Animal Crematorium 1.3M.", "srcRow": 89}, {"id": "5.08", "ag": 5, "name": "% decrease in turnaround time for processing of working permits and payments", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "% decrease in permit and payment turnaround time", "better": "Higher", "base": null, "baseYear": null, "target": 50, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Target: At least 50% decrease from BL", "note": null, "srcRow": 90}, {"id": "5.09", "ag": 5, "name": "Number of tourist arrivals in the new and rehabilitated sites", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Tourist arrivals in new and rehabilitated sites", "better": "Higher", "base": 1800450, "baseYear": null, "target": 1890473, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Target: Additional 5%", "note": "Target computed as the baseline plus 5%. Confirm.", "srcRow": 91}, {"id": "6.01", "ag": 6, "name": "% of Road Accidents", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Road accidents (count)", "better": "Lower", "base": 456, "baseYear": 2021, "target": 319, "targetYear": 2024, "t1": 1011, "t2": 1054, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 456 - 2021 data | Target: Less 30%", "note": "Target computed as 30% below the baseline. The name says % but the values are counts.", "srcRow": 103}, {"id": "6.02", "ag": 6, "name": "Crime Index", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Crime index", "better": "Lower", "base": 222, "baseYear": 2021, "target": 155, "targetYear": 2024, "t1": 323, "t2": 355, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 222 - 2021 data | Target: Less 30%", "note": "Target computed as 30% below the baseline.", "srcRow": 104}, {"id": "6.03", "ag": 6, "name": "Crime Solution Efficiency", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Crime solution efficiency (%)", "better": "Higher", "base": 74.32, "baseYear": 2021, "target": 75, "targetYear": 2024, "t1": 77.71, "t2": 74.93, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 74.32% - 2021 data", "note": null, "srcRow": 105}, {"id": "6.04", "ag": 6, "name": "% of city and government services accessible through technology", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of city services accessible through technology", "better": "Higher", "base": null, "baseYear": null, "target": 100, "targetYear": 2028, "t1": null, "t2": null, "t3": 84, "t4": null, "pick": "Almost There", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: TBD", "note": null, "srcRow": 106}, {"id": "6.05", "ag": 6, "name": "% of city’s urban spaces with real time monitoring enabled through end-to- end ICT infrastructure (PRISM); 2026- city infrastructure monitoring", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of urban spaces with real-time monitoring", "better": "Higher", "base": null, "baseYear": null, "target": 100, "targetYear": 2028, "t1": null, "t2": null, "t3": 100, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: TBD", "note": null, "srcRow": 107}, {"id": "6.06", "ag": 6, "name": "% of ICT infrastructure with up-to-date cybersecurity protection", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of ICT infrastructure with up-to-date cybersecurity", "better": "Higher", "base": null, "baseYear": null, "target": 100, "targetYear": 2028, "t1": null, "t2": null, "t3": 100, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: TBD", "note": null, "srcRow": 108}, {"id": "6.07", "ag": 6, "name": "Number of local governments units in CAR assisted on their journey toward sustainable and resilient development, contributing to the broader MCR2030", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "CAR municipalities assisted (MCR2030)", "better": "Higher", "base": null, "baseYear": null, "target": 4, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Almost There", "vision": "Creative", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Baseline: 20 Offices; (CDRRMO-Lead); CLUP DRR Cascading | Target: 4 Municipalities (1 Municipality per year within LISST)", "note": "The 2025/26 entry (20) counts offices, not municipalities.", "srcRow": 109}, {"id": "6.08", "ag": 6, "name": "Social Livability/Inclusivity Index", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Social Livability/Inclusivity Index", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: Database per office being prepared in preparation for its interoperability.; 50% increase in clients served in every facility | Target: Approved master development for the integrated SMART Social Protection System | 2025/26: Database per office being prepared in preparation for its interoperability.; 50% increase in clients served in every facility", "note": "Target is the approved SMART Social Protection System master plan. No number yet.", "srcRow": 110}, {"id": "7.01", "ag": 7, "name": "Increase in City Revenues (Local Sources)", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "City revenue from local sources (PHP)", "better": "Higher", "base": 860641457.18, "baseYear": 2021, "target": 946705602.9, "targetYear": 2024, "t1": 819737153.9, "t2": 996127888.85, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 860,641,457.18 (COVID) - 2021 data | Target: 10% (2024)", "note": "Target computed as 10% above the 2021 baseline.", "srcRow": 123}, {"id": "7.02", "ag": 7, "name": "Decrease cost of PPA implementation", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Cost of PPA implementation", "better": "Lower", "base": null, "baseYear": null, "target": null, "targetYear": 2024, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: For updating", "note": "Baseline for updating.", "srcRow": 124}, {"id": "7.03", "ag": 7, "name": "Competent workforce performing strategic functions", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of workforce meeting competency requirements", "better": "Higher", "base": null, "baseYear": null, "target": 80, "targetYear": 2024, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Making Progress", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: Ongoing Drafting | Target: 80% of workforce meets competency requirement - 2022 Data | 2021/22: Ongoing Drafting | 2023/24: Ongoing Drafting", "note": "Competency framework still being drafted.", "srcRow": 125}, {"id": "7.04", "ag": 7, "name": "# of departments retooled to meet capability for strategic mandate", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of departments retooled", "better": "Higher", "base": 83.33, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 100, "t2": null, "t3": null, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 15/18 offices - 2021 Data | 2021/22: 18/18 (100%)", "note": "Baseline was 15 of 18 offices.", "srcRow": 126}, {"id": "7.05", "ag": 7, "name": "Client Satisfaction Rating", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Client satisfaction rating (%)", "better": "Higher", "base": 96.58, "baseYear": null, "target": 98, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": null, "note": null, "srcRow": 127}, {"id": "7.06", "ag": 7, "name": "Average processing time for LGU services and processes", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Average processing time for LGU services", "better": "Lower", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": null, "note": null, "srcRow": 128}, {"id": "7.07", "ag": 7, "name": "ISO Certification for Smart City Governance", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "ISO certification for smart city governance (1 = certified)", "better": "Higher", "base": null, "baseYear": null, "target": 1, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: -SOP (ISO REQUIREMENTS) | Target: ISO-certified for Smart City Governance; (ISO 37120, ISO 37122, ISO 37123, and ISO 37125)", "note": "ISO 37120, 37122, 37123 and 37125.", "srcRow": 129}]};
+window.TRACKER={"asOf": "2026-11-30", "source": "Baguio_7-Point_Agenda_Tracker.xlsx", "agendas": [{"no": 1, "name": "Environment, Land Use & Energy", "definition": "Ensuring the protection, conservation, and expansion of natural resources and land cover through the proper and rational use of land, while restoring and enhancing existing green spaces and blue assets, such as forests, parks, rivers, and other natural water resources.", "b": 3, "s": 1, "e": 5, "basis": "Feeds livability's environmental quality dimension directly: canopy cover, air quality, and waste management are measured components of the Livability Index itself."}, {"no": 2, "name": "Climate & Disaster Resilience", "definition": "Supporting the national goal of reducing greenhouse gas (GHG) emissions by strengthening climate change adaptation and mitigation programs, relocating communities exposed to hazards to safer areas, promoting planning based on potential disaster scenarios, and integrating nature-based solutions to address environmental and climate-related challenges.", "b": 3, "s": 2, "e": 3, "basis": "Protects every other pillar's gains from being erased by the next disaster; a livable barangay today is not livable if it floods or collapses tomorrow."}, {"no": 3, "name": "Urban Regeneration", "definition": "Promoting equal opportunities and inclusive participation for all, regardless of gender or social circumstances, while improving the health and well-being of residents and expanding access to and coverage of essential basic services.", "b": 5, "s": 2, "e": 2, "basis": "Operates the Livability Index and Digital Twin that make the impact metric measurable at all, barangay by barangay."}, {"no": 4, "name": "Youth Empowerment", "definition": "Ensuring that young people have access to essential services, addressing the gaps between education and industry needs, expanding access to financial assistance for education, supporting entrepreneurship and innovation through incubation programs, and, most importantly, involving the youth in city decision-making processes.", "b": 1, "s": 5, "e": 0, "basis": "Youth-designed public spaces and innovation programs feed livability's social environment dimension, and build the workforce and civic base the city will depend on long after 2043."}, {"no": 5, "name": "Economic Recovery & Development", "definition": "Creating more opportunities for economic growth, improving livelihood support services, encouraging innovation and competitiveness, and strengthening the creative economy by supporting creative industries and initiatives in recognition of the city’s identity as a Creative City.", "b": 1, "s": 4, "e": 0, "basis": "Livability's economic opportunity dimension is scored directly off this pillar's results."}, {"no": 6, "name": "Smart City Management", "definition": "Strengthening the city’s technology infrastructure, improving real-time environmental data collection, implementing the smart mobility plan, expanding city-wide connectivity, and engaging academic institutions in smart city research and innovation.", "b": 1, "s": 1, "e": 1, "basis": "Provides the real-time data infrastructure the Livability Index depends on to measure progress at barangay resolution rather than citywide averages."}, {"no": 7, "name": "Good Governance", "definition": "Improving the city’s revenue generation and financial management, encouraging volunteerism and public participation, promoting transparency, accountability, and the rule of law, and strengthening the capacity of barangay governance.", "b": 1, "s": 2, "e": 1, "basis": "Sound financial management and barangay-level accountability are what let every other pillar's programs actually get funded, implemented, and sustained down to the barangay."}], "vision": {"Livable": "A city that provides a high quality of life through safe communities, healthy environments, resilient infrastructure, accessible public services, efficient mobility, and balanced urban growth within environmental and infrastructure carrying capabilities.", "Inclusive": "A city that promotes equitable access to housing, employment, education, healthcare, social protection, mobility, and public spaces while ensuring meaningful participation of all sectors of society in governance and development.", "Creative": "A city that nurtures innovation, culture, knowledge, entrepreneurship, and the creative economy, building upon its identity as UNESCO Creative City while supporting sustainable economic growth and regional competitiveness."}, "indicators": [{"id": "1.01", "ag": 1, "name": "Increase Resiliency index and rank (DTI-CMCI)", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Rank among HUCs (CMCI resiliency)", "better": "Lower", "base": 15, "baseYear": 2021, "target": 10, "targetYear": 2024, "t1": 19, "t2": 10, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Rank 15th CMCI - Highly Urbanized Cities -2021 Data | Target: Rank 10 (2024) | 2021/22: Rank 19th CMCI - Highly Urbanized Cities | 2023/24: Rank 10th CMCI - Highly Urbanized Cities", "note": null, "srcRow": 3}, {"id": "1.02", "ag": 1, "name": "Gawad Kalasag Ranking as HUC", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Gawad KALASAG level (1 Compliant, 2 Fully Compliant, 3 Beyond Compliant)", "better": "Higher", "base": 2, "baseYear": 2021, "target": 3, "targetYear": 2024, "t1": 1, "t2": 3, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Gawad KALASAG Awardee as \"FULLY COMPLIANT\"-2021 Data | Target: Gawad KALASAG Beyond Compliant (2024) | 2021/22: Gawad KALASAG Awardee as \"COMPLIANT\" | 2023/24: Gawad KALASAG Awardee as \"BEYOND COMPLIANT\"", "note": "Award levels turned into 1 to 3 so they can be compared.", "srcRow": 4}, {"id": "1.03", "ag": 1, "name": "% of properly zoned lands", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of land properly zoned", "better": "Higher", "base": 100, "baseYear": 2020, "target": 100, "targetYear": 2024, "t1": 100, "t2": 100, "t3": null, "t4": null, "pick": "Just Started", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2020 data", "note": null, "srcRow": 5}, {"id": "1.04", "ag": 1, "name": "% decrease in GHG emissions", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "% decrease in GHG emissions from the 2026 baseline", "better": "Higher", "base": null, "baseYear": null, "target": 5, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Making Progress", "vision": "Livable", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Target: At least 5% decrease from 2026 Baseline", "note": "Baseline to be set in 2026.", "srcRow": 6}, {"id": "1.05", "ag": 1, "name": "% decrease of waste ending in landfill", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Tonnes of waste per day to landfill", "better": "Lower", "base": 300, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": 247.361, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Target: 300 tonnes/day | 2025/26: Actual collected garbage for 2025 is 247.361 ton/day. or equivalent to 17.55% waste reduction", "note": "300 tonnes/day was typed in the Target cell; it reads as the baseline, so it was moved. Set the target.", "srcRow": 7}, {"id": "1.06", "ag": 1, "name": "DTI Cities & Municipalities Competitiveness Index (CMCI) Baguio City Ranking", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Rank in CMCI overall (HUCs)", "better": "Lower", "base": null, "baseYear": null, "target": 10, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Target: within the Top 10 ranking", "note": null, "srcRow": 8}, {"id": "1.07", "ag": 1, "name": "Baguio City Voluntary Local Review Rating SDG alignment on nine areas: 2 (Zero Hunger), 3 (Good Health and Well-Being), 4 (Quality Education), 6 (Clean Water and Sanitation), 8 (Decent Work and Economic Growth), 9 (Industry, Innovation, and Infrastructure), 10 (Reduced Inequalities), 11 (Sustainable Cities and Communities), and 13 (Climate Action)", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "SDGs progressing in the VLR (out of 9)", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": 8, "t3": null, "t4": null, "pick": "Making Progress", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: *Voluntary Local Reviews (VLRs) are generally encouraged to be conducted and published every two years, though the exact frequency can vary by local government and national policy. | Target: VLR 2024 Data: 2 (Zero Hunger) - Progressing; 3 (Good Health and Well-Being) - Regressing; 4 (Quality Education) - Progressing; 6 (Clean Water and Sanitation) - Progressing; 8 (Decent Work and Economic Growth) - Progressing; 9 (Industry, Innovation, and Infrastructure) - Progressing; 10 (Reduced Inequalities) - Progressing; 11 (Sustainable Cities and Communities) - Progressing; 13 (Climate Action) - Progressing", "note": "VLR 2024: 8 of 9 SDGs progressing, SDG 3 regressing. These results were in the Target cell. Set the target.", "srcRow": 9}, {"id": "1.08", "ag": 1, "name": "Percentage of barangays untagged as “Brown/Maroon” in the Climate Change & Risk Map(based on CDRA) and improved to at least “Green” (Moderate Risk)", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Barangays tagged Very High Risk (Brown)", "better": "Lower", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Just Started", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Multi-Hazard Risk: Very High Risk (tagged as Brown) - 1 | Target: 54 Barangays tagged as “Brown”; (Very High Risk)", "note": "Baseline says 1 barangay Very High Risk; the target says 54 barangays tagged Brown. These look swapped. Confirm with CDRRMO.", "srcRow": 10}, {"id": "2.01", "ag": 2, "name": "Number of barangays high and very high to flooding, landslides, and earthquakes", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Barangays with high or very high landslide susceptibility", "better": "Lower", "base": 96, "baseYear": 2021, "target": null, "targetYear": 2028, "t1": null, "t2": 96, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: Hazard Susceptibility: Landslide Susceptibility: Moderate - 32 Barangays; High - 70 Barangays; Very High - 26; Seismic Susceptibility: High - 29 barangays; Very High - 99 barangays; Flood Susceptibility: Moderate - 127 Barangays; High - 1; DATA LINK: https://docs.google.com/spreadsheets/d/1rzXTkv3X7_iycPfSndAEV_IKqok2OtUV/edit?usp=drive_link&ouid=110260561445133340076&rtpof=true&sd=true | Target: At least 25% per year barangays reduced susceptibility on flood, earthquake and landslide | 2023/24: Hazard Susceptibility: Landslide Susceptibility: Moderate - 32 Barangays; High - 70 Barangays; Very High - 26; Seismic Susceptibility: High - 29 barangays; Very High - 99 barangays; Flood Susceptibility: Moderate - 127 Barangays; High - 1; DATA LINK: https://docs.google.com/spreadsheets/d/1rzXTkv3X7_iycPfSndAEV_IKqok2OtUV/edit?usp=drive_link&ouid=110260561445133340076&rtpof=true&sd=true", "note": "Target is 25% fewer each year; set it as a number. The 2023/24 entry repeats the baseline.", "srcRow": 23}, {"id": "2.02", "ag": 2, "name": "Ensure continuity of government operations even during or after a disaster.", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Continuity of operations plan in place", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: All Disaster and Response Services | Target: Minimize downtime and data loss by having backups, redundancy, and recovery plans in place. | 2023/24: All Disaster and Response Services", "note": "Target is a statement, not a measure.", "srcRow": 24}, {"id": "3.01", "ag": 3, "name": "LSWDO Functionality Level based on DSWD", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "LSWDO functionality level", "better": "Higher", "base": 1, "baseYear": 2021, "target": 2, "targetYear": 2024, "t1": 1, "t2": 2, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: Level 1 - 2021 Data | Target: Level 2 (2024) | 2021/22: Level 1 (2022) | 2023/24: Level 2 (2023)", "note": null, "srcRow": 43}, {"id": "3.02", "ag": 3, "name": "Number of families relocated at Permaculture Socialized Housing Community", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Families relocated", "better": "Higher", "base": 60, "baseYear": 2021, "target": 130, "targetYear": 2024, "t1": 130, "t2": 358, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 60 - 2021 Data | Target: 130 (2024)", "note": null, "srcRow": 44}, {"id": "3.03", "ag": 3, "name": "% increase in income of farmers involved in Community-Supported Agriculture Barangays", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% increase in farmer income", "better": "Higher", "base": 5, "baseYear": 2020, "target": 25, "targetYear": 2024, "t1": 10, "t2": 20, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 5% - 2020 Data | Target: 25% (2024)", "note": null, "srcRow": 45}, {"id": "3.04", "ag": 3, "name": "% increase in production of commodities generated by established agri-based livelihood projects", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% increase in production (average)", "better": "Higher", "base": 5, "baseYear": null, "target": 20, "targetYear": 2024, "t1": 4.7, "t2": 5, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Baseline: 5% (Average) | Target: 20% (Average) | 2021/22: Strawberry-(2.6%); Coffee-12%; Average-4.7% | 2023/24: Strawberry-(60%); Coffee-70%; Average-5%", "note": "Strawberry fell 60% and coffee rose 70% in 2023/24.", "srcRow": 46}, {"id": "3.05", "ag": 3, "name": "Local Health Systems (LHS) - DOH Maturity Level", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "LHS maturity level (1 Organizational, 2 Functional)", "better": "Higher", "base": null, "baseYear": 2021, "target": 2, "targetYear": 2024, "t1": 1, "t2": 2, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2021 Data | Target: 100% Functional | 2021/22: 100% Organizational | 2023/24: 100% Functional", "note": "Levels turned into numbers so they can be compared.", "srcRow": 47}, {"id": "3.06", "ag": 3, "name": "Improvement of the Road Volume to Capacity Ratio within the CBD", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Road volume to capacity ratio, CBD", "better": "Lower", "base": 80.83, "baseYear": 2021, "target": 76.79, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 80.83 (2021) | Target: At least At least 5% reduction from baseline data", "note": "Target computed as a 5% reduction from the baseline. Confirm.", "srcRow": 49}, {"id": "3.07", "ag": 3, "name": "SMART Connectivity", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "SMART connectivity", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": null, "note": "No baseline, target or unit yet.", "srcRow": 50}, {"id": "3.08", "ag": 3, "name": "Increase in water supply volume", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Water supply, cubic meters per day", "better": "Higher", "base": 3815, "baseYear": 2024, "target": 3000, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 3,815 cubic meters daily (5 additional wells in 2024) | Target: 3,000 cubic meters daily (water demand)", "note": "The target (3,000, water demand) is below the baseline (3,815 supply). Check units and what is compared.", "srcRow": 51}, {"id": "4.01", "ag": 4, "name": "Net Enrolment Rate: Kindergarten and Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Net enrolment rate, Kindergarten and Elementary (%)", "better": "Higher", "base": 104.9, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 104.6, "t2": 103.5, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 104.90% - 2021 Data", "note": "A net rate cannot exceed 100%. Check if this is a gross rate.", "srcRow": 63}, {"id": "4.02", "ag": 4, "name": "Net Enrolment Rate: Junior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Net enrolment rate, Junior High School (%)", "better": "Higher", "base": 113.8, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 113, "t2": 111.5, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 113.80% - 2021 Data", "note": "A net rate cannot exceed 100%. Check if this is a gross rate.", "srcRow": 64}, {"id": "4.03", "ag": 4, "name": "Net Enrolment Rate: Senior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Net enrolment rate, Senior High School (%)", "better": "Higher", "base": 87.4, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 91.5, "t2": 93.8, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 87.40% - 2021 Data", "note": null, "srcRow": 65}, {"id": "4.04", "ag": 4, "name": "Completion Rate: Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Completion rate, Elementary (%)", "better": "Higher", "base": 95, "baseYear": 2021, "target": 94, "targetYear": 2024, "t1": 87.5, "t2": 99.86, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 95% - 2021 Data", "note": "Target is below the baseline.", "srcRow": 66}, {"id": "4.05", "ag": 4, "name": "Completion Rate: Junior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Completion rate, Junior High School (%)", "better": "Higher", "base": 100, "baseYear": 2021, "target": 96, "targetYear": 2024, "t1": 92.5, "t2": 92.07, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2021 Data", "note": null, "srcRow": 67}, {"id": "4.06", "ag": 4, "name": "Graduation Rate: Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Graduation rate, Elementary (%)", "better": "Higher", "base": 99.44, "baseYear": 2021, "target": 99, "targetYear": 2024, "t1": 100, "t2": 100, "t3": null, "t4": null, "pick": "Achieved", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 99.44% - 2021 Data", "note": null, "srcRow": 68}, {"id": "4.07", "ag": 4, "name": "Graduation Rate: Senior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Graduation rate, Senior High School (%)", "better": "Higher", "base": 100, "baseYear": 2021, "target": 93, "targetYear": 2024, "t1": 88, "t2": 84.13, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 100% - 2021 Data", "note": null, "srcRow": 69}, {"id": "4.08", "ag": 4, "name": "Exit Assessment: MPS Grade 12 SY 18-19", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Exit assessment MPS, Grade 12 (%)", "better": "Higher", "base": 50.09, "baseYear": 2021, "target": 75, "targetYear": 2024, "t1": 50.09, "t2": 53, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 50.09% - 2021 Data", "note": "The name mentions SY 18-19 while the baseline is 2021.", "srcRow": 70}, {"id": "4.09", "ag": 4, "name": "Dropout Rate: Elementary", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Dropout rate, Elementary (%)", "better": "Lower", "base": 0.2, "baseYear": 2021, "target": 0.17, "targetYear": 2024, "t1": 0.35, "t2": 1.3, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 0.20% - 2021 Data", "note": null, "srcRow": 71}, {"id": "4.10", "ag": 4, "name": "Dropout Rate: Junior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Dropout rate, Junior High School (%)", "better": "Lower", "base": 0.95, "baseYear": 2021, "target": 0.93, "targetYear": 2024, "t1": 1.49, "t2": 1.49, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 0.95% - 2021 Data | Target: 0.93%%", "note": "Target was typed as text (0.93%%).", "srcRow": 72}, {"id": "4.11", "ag": 4, "name": "Dropout Rate: Senior High School", "type": "Strategic Indicator", "period": null, "office": null, "unit": "Dropout rate, Senior High School (%)", "better": "Lower", "base": 1.8, "baseYear": 2021, "target": 0.3, "targetYear": 2024, "t1": 1.45, "t2": 1.6, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 1.80% - 2021 Data", "note": null, "srcRow": 73}, {"id": "5.01", "ag": 5, "name": "# of MSMEs capacitated and satisfied with the City’s capacity development programs", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "MSMEs capacitated and satisfied", "better": "Higher", "base": 120, "baseYear": 2021, "target": 200, "targetYear": 2024, "t1": 120, "t2": 150, "t3": null, "t4": null, "pick": "Almost There", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 120 - 2021 data | 2021/22: 120 (2022) | 2023/24: 150 (2023)", "note": null, "srcRow": 83}, {"id": "5.02", "ag": 5, "name": "Increase # of registered MSMEs", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Registered MSMEs", "better": "Higher", "base": 23399, "baseYear": 2021, "target": 24000, "targetYear": 2024, "t1": 22749, "t2": 24349, "t3": null, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 23399 - 2021 data | Target: 24000 (2024 Data)", "note": null, "srcRow": 84}, {"id": "5.03", "ag": 5, "name": "% of MSMEs utilizing e-commerce platform for the sale of their goods", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of MSMEs using e-commerce", "better": "Higher", "base": null, "baseYear": null, "target": 55, "targetYear": 2024, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: *For consolidation as per MITD | Target: 55% (2024)", "note": "Baseline for consolidation by MITD.", "srcRow": 85}, {"id": "5.04", "ag": 5, "name": "Growth rate of the creative economy engaged in e-commerce", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Creative economy enterprises in e-commerce", "better": "Higher", "base": 473, "baseYear": 2024, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 473 *2024 DTI Creative Database", "note": "Target \"3.66\" has no unit. Confirm whether it is a growth %.", "srcRow": 86}, {"id": "5.05", "ag": 5, "name": "Increase in # of Tourist-oriented/related businesses using online platform", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Tourist-oriented businesses using online platforms", "better": "Higher", "base": 222, "baseYear": 2025, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 222 *DTI CPMS 2025", "note": "No target yet.", "srcRow": 87}, {"id": "5.06", "ag": 5, "name": "Increase in # of Tourists using online platform", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Tourists using online platforms", "better": "Higher", "base": 70396, "baseYear": 2023, "target": 300000, "targetYear": 2024, "t1": 270457, "t2": 314597, "t3": null, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 70,396 (til May 2023 only)", "note": "Baseline covers January to May 2023 only.", "srcRow": 88}, {"id": "5.07", "ag": 5, "name": "Annual Receipts from Established LEEs", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Annual receipts from established LEEs (PHP)", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Just Started", "vision": "Inclusive", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Target: MLC - Php 50M; BCCC - Php 10M; Animal Crematorium - Php 1.3M; BCM - Facility Turnover; BCMarket - For Ordinance", "note": "Targets are per enterprise: MLC 50M, BCCC 10M, Animal Crematorium 1.3M.", "srcRow": 89}, {"id": "5.08", "ag": 5, "name": "% decrease in turnaround time for processing of working permits and payments", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "% decrease in permit and payment turnaround time", "better": "Higher", "base": null, "baseYear": null, "target": 50, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Target: At least 50% decrease from BL", "note": null, "srcRow": 90}, {"id": "5.09", "ag": 5, "name": "Number of tourist arrivals in the new and rehabilitated sites", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Tourist arrivals in new and rehabilitated sites", "better": "Higher", "base": 1800450, "baseYear": null, "target": 1890473, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Target: Additional 5%", "note": "Target computed as the baseline plus 5%. Confirm.", "srcRow": 91}, {"id": "6.01", "ag": 6, "name": "% of Road Accidents", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Road accidents (count)", "better": "Lower", "base": 456, "baseYear": 2021, "target": 319, "targetYear": 2024, "t1": 1011, "t2": 1054, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: 456 - 2021 data | Target: Less 30%", "note": "Target computed as 30% below the baseline. The name says % but the values are counts.", "srcRow": 103}, {"id": "6.02", "ag": 6, "name": "Crime Index", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Crime index", "better": "Lower", "base": 222, "baseYear": 2021, "target": 155, "targetYear": 2024, "t1": 323, "t2": 355, "t3": null, "t4": null, "pick": "Almost There", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 222 - 2021 data | Target: Less 30%", "note": "Target computed as 30% below the baseline.", "srcRow": 104}, {"id": "6.03", "ag": 6, "name": "Crime Solution Efficiency", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Crime solution efficiency (%)", "better": "Higher", "base": 74.32, "baseYear": 2021, "target": 75, "targetYear": 2024, "t1": 77.71, "t2": 74.93, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 74.32% - 2021 data", "note": null, "srcRow": 105}, {"id": "6.04", "ag": 6, "name": "% of city and government services accessible through technology", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of city services accessible through technology", "better": "Higher", "base": null, "baseYear": null, "target": 100, "targetYear": 2028, "t1": null, "t2": null, "t3": 84, "t4": null, "pick": "Almost There", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: TBD", "note": null, "srcRow": 106}, {"id": "6.05", "ag": 6, "name": "% of city’s urban spaces with real time monitoring enabled through end-to- end ICT infrastructure (PRISM); 2026- city infrastructure monitoring", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of urban spaces with real-time monitoring", "better": "Higher", "base": null, "baseYear": null, "target": 100, "targetYear": 2028, "t1": null, "t2": null, "t3": 100, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: TBD", "note": null, "srcRow": 107}, {"id": "6.06", "ag": 6, "name": "% of ICT infrastructure with up-to-date cybersecurity protection", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of ICT infrastructure with up-to-date cybersecurity", "better": "Higher", "base": null, "baseYear": null, "target": 100, "targetYear": 2028, "t1": null, "t2": null, "t3": 100, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: TBD", "note": null, "srcRow": 108}, {"id": "6.07", "ag": 6, "name": "Number of local governments units in CAR assisted on their journey toward sustainable and resilient development, contributing to the broader MCR2030", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "CAR municipalities assisted (MCR2030)", "better": "Higher", "base": null, "baseYear": null, "target": 4, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Almost There", "vision": "Creative", "livability": "Environmental quality improved", "unhabitat": null, "source": null, "text": "Baseline: 20 Offices; (CDRRMO-Lead); CLUP DRR Cascading | Target: 4 Municipalities (1 Municipality per year within LISST)", "note": "The 2025/26 entry (20) counts offices, not municipalities.", "srcRow": 109}, {"id": "6.08", "ag": 6, "name": "Social Livability/Inclusivity Index", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Social Livability/Inclusivity Index", "better": "Higher", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Almost There", "vision": "Inclusive", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: Database per office being prepared in preparation for its interoperability.; 50% increase in clients served in every facility | Target: Approved master development for the integrated SMART Social Protection System | 2025/26: Database per office being prepared in preparation for its interoperability.; 50% increase in clients served in every facility", "note": "Target is the approved SMART Social Protection System master plan. No number yet.", "srcRow": 110}, {"id": "7.01", "ag": 7, "name": "Increase in City Revenues (Local Sources)", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "City revenue from local sources (PHP)", "better": "Higher", "base": 860641457.18, "baseYear": 2021, "target": 946705602.9, "targetYear": 2024, "t1": 819737153.9, "t2": 996127888.85, "t3": null, "t4": null, "pick": "Achieved", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 860,641,457.18 (COVID) - 2021 data | Target: 10% (2024)", "note": "Target computed as 10% above the 2021 baseline.", "srcRow": 123}, {"id": "7.02", "ag": 7, "name": "Decrease cost of PPA implementation", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "Cost of PPA implementation", "better": "Lower", "base": null, "baseYear": null, "target": null, "targetYear": 2024, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: For updating", "note": "Baseline for updating.", "srcRow": 124}, {"id": "7.03", "ag": 7, "name": "Competent workforce performing strategic functions", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of workforce meeting competency requirements", "better": "Higher", "base": null, "baseYear": null, "target": 80, "targetYear": 2024, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Making Progress", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: Ongoing Drafting | Target: 80% of workforce meets competency requirement - 2022 Data | 2021/22: Ongoing Drafting | 2023/24: Ongoing Drafting", "note": "Competency framework still being drafted.", "srcRow": 125}, {"id": "7.04", "ag": 7, "name": "# of departments retooled to meet capability for strategic mandate", "type": "Strategic Indicator", "period": "2020-2024", "office": null, "unit": "% of departments retooled", "better": "Higher", "base": 83.33, "baseYear": 2021, "target": 100, "targetYear": 2024, "t1": 100, "t2": null, "t3": null, "t4": null, "pick": "Achieved", "vision": "Creative", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": "Baseline: 15/18 offices - 2021 Data | 2021/22: 18/18 (100%)", "note": "Baseline was 15 of 18 offices.", "srcRow": 126}, {"id": "7.05", "ag": 7, "name": "Client Satisfaction Rating", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Client satisfaction rating (%)", "better": "Higher", "base": 96.58, "baseYear": null, "target": 98, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": null, "note": null, "srcRow": 127}, {"id": "7.06", "ag": 7, "name": "Average processing time for LGU services and processes", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "Average processing time for LGU services", "better": "Lower", "base": null, "baseYear": null, "target": null, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Livable", "livability": "Social environment promoted", "unhabitat": null, "source": null, "text": null, "note": null, "srcRow": 128}, {"id": "7.07", "ag": 7, "name": "ISO Certification for Smart City Governance", "type": "Strategic Indicator", "period": "2025-2028", "office": null, "unit": "ISO certification for smart city governance (1 = certified)", "better": "Higher", "base": null, "baseYear": null, "target": 1, "targetYear": 2028, "t1": null, "t2": null, "t3": null, "t4": null, "pick": "Not Yet Rated", "vision": "Creative", "livability": "Built environment upgraded", "unhabitat": null, "source": null, "text": "Baseline: -SOP (ISO REQUIREMENTS) | Target: ISO-certified for Smart City Governance; (ISO 37120, ISO 37122, ISO 37123, and ISO 37125)", "note": "ISO 37120, 37122, 37123 and 37125.", "srcRow": 129}]};
 
 </script>
 <script>
@@ -1049,6 +1610,22 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   function openAgenda(a) {
     var list = D.indicators.filter(function (d) { return +d.ag === +a.no; }), cc = counts(list, latest);
     openDrawer('Agenda ' + a.no, a.name, cc['Met'] + ' on target, ' + cc['Not met'] + ' ongoing, ' + cc['Moving away'] + ' need attention, ' + (list.length - cc['Met'] - cc['Not met'] - cc['Moving away']) + ' waiting for data.', list);
+    govLink(a.no);
+  }
+  /* each agenda links to the governance practice behind it, in the Holding Ground chapter */
+  var GOV = { 1: ['effectiveness', 12], 2: ['continuity', 13], 3: ['accountability', 2], 4: ['inclusion', 6], 5: ['effectiveness', 16], 6: ['responsiveness', 7], 7: ['transparency', 1] };
+  function govLink(no) {
+    var g = GOV[+no], HGd = window.HG; if (!g || !HGd || !window.HGopen) return;
+    var blk = HGd.blocks.filter(function (b) { return b.id === g[0]; })[0], les = HGd.lessons[g[1] - 1];
+    var box = el('div', 'gov-link');
+    box.appendChild(el('span', 'gk', 'The governance behind this'));
+    var row = el('div', 'gb');
+    var b1 = el('button', 'btn btn-line', blk.name + ' playbook'); b1.type = 'button';
+    var b2 = el('button', 'btn btn-line', 'Lesson ' + les.n + ': ' + les.title); b2.type = 'button';
+    b1.addEventListener('click', function () { closeDrawer(); window.HGopen.block(blk.id); });
+    b2.addEventListener('click', function () { closeDrawer(); window.HGopen.lesson(les.n); });
+    row.appendChild(b1); row.appendChild(b2); box.appendChild(row);
+    var body = $('#dBody'); body.insertBefore(box, body.firstChild);
   }
   function openIndicator(d) { openDrawer(d.id + ' · ' + agName(d.ag), d.name, d.unit || '', [d]); }
   function indCard(d) {
@@ -1123,6 +1700,1239 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   $('#file').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { readBook(new Uint8Array(r.result), f.name); } catch (err) { toast('Could not read ' + f.name + '. Is it the tracker file?'); } }; r.readAsArrayBuffer(f); e.target.value = ''; });
 
   render();
+})();
+
+</script>
+<script>
+/* Holding Ground: building blocks, review, field kit and lessons. */
+window.HG = {
+ "roles": [
+  {
+   "id": "resident",
+   "label": "Resident",
+   "hint": "I live, study or work in a community",
+   "icon": "home"
+  },
+  {
+   "id": "servant",
+   "label": "Public servant",
+   "hint": "I work in government",
+   "icon": "desk"
+  },
+  {
+   "id": "leader",
+   "label": "Emerging leader",
+   "hint": "I lead, or I am getting ready to",
+   "icon": "spark"
+  }
+ ],
+ "pillars": [
+  {
+   "id": "open",
+   "name": "Open",
+   "tag": "Let people see",
+   "color": "#2F6A50"
+  },
+  {
+   "id": "shared",
+   "name": "Shared",
+   "tag": "Let people in",
+   "color": "#C98A1B"
+  },
+  {
+   "id": "answerable",
+   "name": "Answerable",
+   "tag": "Check, correct, continue",
+   "color": "#C2557A"
+  }
+ ],
+ "kit": {
+  "resident": {
+   "know": [
+    "Public documents belong to the public. National executive offices must answer information requests, and many LGUs have their own freedom of information ordinances.",
+    "LGUs must post budgets, procurement and project documents where the public can see them, under the Full Disclosure Policy.",
+    "Every government service must have a Citizen's Charter that lists its steps, fees and processing time.",
+    "The Commission on Audit's yearly audit report on your LGU is public. Anyone can read it.",
+    "Your barangay assembly meets at least twice a year, and residents may speak."
+   ],
+   "practice": [
+    "Read one public document a month: a budget, an audit summary, a project notice.",
+    "Ask one question at a barangay assembly, a council session or a public hearing.",
+    "When you report a problem, include where, when and a photo. Then follow up."
+   ],
+   "watch": [
+    "Projects with no signboard, cost or contractor shown.",
+    "Services with no posted fees or waiting time.",
+    "\"Just ask the office\" as the only way to see something that should be posted."
+   ]
+  },
+  "servant": {
+   "know": [
+    "Your office's Citizen's Charter: what you promised the public, step by step.",
+    "Public servants may not ask for or accept gifts connected to their work, under the Code of Conduct for public officials and employees.",
+    "Every public employee files a Statement of Assets, Liabilities and Net Worth (SALN) every year.",
+    "A number you decide to report before you see the results cannot be quietly rescued later."
+   ],
+   "practice": [
+    "Before each report, decide which number will be reported as it falls, and write that down.",
+    "Flag any item with no clear owner instead of forcing it into the nearest office.",
+    "Keep a reply-back log: every concern received, every reply given, what changed.",
+    "Write down one process you know well, so a new colleague can do it without you."
+   ],
+   "watch": [
+    "Pressure to round a number up before a deadline.",
+    "Requests to skip the queue \"as a favor\".",
+    "Reports where every item is 100 percent."
+   ]
+  },
+  "leader": {
+   "know": [
+    "Participation that is not written into an ordinance can disappear with the next election.",
+    "An average can improve while the farthest barangay falls behind.",
+    "A claim measured against an outside standard is easier to believe.",
+    "The people who do the work can see where a plan will break."
+   ],
+   "practice": [
+    "Show plans to the people who do the work before you lock them, and change one thing because of what they say.",
+    "Report the lowest barangay next to the average.",
+    "Follow audit findings until they are fixed, not just filed.",
+    "Ask of every reform: would this survive my leaving?"
+   ],
+   "watch": [
+    "Plans that no frontliner has seen.",
+    "Programs that only work while you are there.",
+    "Praising a project before you have seen its record."
+   ]
+  }
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "pillar": "open",
+   "title": "Open the books",
+   "principle": "People can only trust what they can see. Publish plans, budgets and results where anyone can find them, before anyone has to ask.",
+   "baguio": [
+    {
+     "t": "Baguio is one of only four Philippine LGUs that have joined the Open Government Partnership, a global network for transparency and citizen participation."
+    },
+    {
+     "t": "The city's Open Data Portal publishes infrastructure projects, budget allocations, health statistics and traffic data."
+    },
+    {
+     "t": "The city began storing key government records on a blockchain system so they are harder to alter after the fact."
+    }
+   ],
+   "try": {
+    "resident": "Look up your LGU's budget and projects online. If you cannot find them, ask your city or municipal hall where they are posted.",
+    "servant": "List what your office publishes, where and how often. This month, post one thing people usually have to request.",
+    "leader": "Make \"Where can people see this?\" a standing question in every meeting you join."
+   },
+   "line": "Trust starts with what people can see.",
+   "world": {
+    "place": "Sweden, 1766",
+    "t": "Sweden's Freedom of the Press Act of 1766 is regarded as the world's first law giving citizens the right to see government documents. The principle of public access is still part of Swedish law today."
+   }
+  },
+  {
+   "n": 2,
+   "pillar": "open",
+   "title": "Show the project, not just the announcement",
+   "principle": "A ribbon-cutting tells people a project exists. Open records tell them what it cost, who built it, and whether it was finished as promised.",
+   "baguio": [
+    {
+     "t": "Baguio partnered with the British Embassy under the Infrastructure Transparency Initiative (CoST) to map how much project data is public, review its quality, and draft a transparency roadmap."
+    },
+    {
+     "t": "The same partnership aims to turn the city's infrastructure portal into an interactive tool that explains projects, not just lists numbers."
+    },
+    {
+     "t": "City infrastructure projects are monitored through the PRISM transparency platform."
+    }
+   ],
+   "try": {
+    "resident": "Pick one project in your barangay. Find its cost, contractor and target date, then go and look at it.",
+    "servant": "For every project you handle, keep the cost, contractor, timeline and status in one public record.",
+    "leader": "Ask to see the project record before you praise or criticize a project."
+   },
+   "line": "Show the receipts, not just the ribbon.",
+   "world": {
+    "place": "Ukraine, Prozorro",
+    "t": "Since 2016, Ukrainian law has required all public procurement to run through Prozorro, an open electronic system where anyone can follow a tender from planning to contract."
+   }
+  },
+  {
+   "n": 3,
+   "pillar": "open",
+   "title": "Show what you don't know yet",
+   "principle": "When something has no clear owner or no data yet, say so plainly. A gap marked in the open gets fixed. A gap hidden inside a neat report gets found later, the hard way.",
+   "baguio": [
+    {
+     "t": "In the field study behind this playbook, about 150 work items were matched to 20 city offices. Some had no obvious owner, because the offices that would own them did not exist in the city's directory."
+    },
+    {
+     "t": "Instead of forcing each into the nearest office, every uncertain item was flagged with a note explaining why."
+    },
+    {
+     "t": "One flag later showed that a youth program had been filed under the wrong priority area. Without the flag, the error would have stayed hidden."
+    }
+   ],
+   "try": {
+    "resident": "When a report looks perfect, ask what is missing from it.",
+    "servant": "Mark uncertain entries in your reports with a flag and a reason. Review your flags every month.",
+    "leader": "Thank the people who report gaps. It teaches everyone that honesty is safe."
+   },
+   "line": "A gap in the open is progress. A hidden gap is a problem waiting.",
+   "world": {
+    "place": "United Kingdom, official statistics",
+    "t": "UK statistics producers label new figures that are still being tested as \"official statistics in development\", and explain their limits, so users know which numbers to read with care."
+   }
+  },
+  {
+   "n": 4,
+   "pillar": "shared",
+   "title": "Give people a seat, in writing",
+   "principle": "Participation that depends on who is in office can disappear with them. When it is written into local law, people keep their seat no matter who wins the next election.",
+   "baguio": [
+    {
+     "t": "The City Council approved an ordinance institutionalizing the Baguio City People's Council on March 31, 2025. The mayor signed it on April 4, 2025."
+    },
+    {
+     "t": "The People's Council now reviews the Annual Investment Program, the Gender and Development Plan and infrastructure projects before they are adopted."
+    },
+    {
+     "t": "The same independent report notes there is not yet a system to measure the council's impact. That gap is part of the record too."
+    }
+   ],
+   "try": {
+    "resident": "Find out whether your LGU has a people's council or accredited civil society groups, and how to join one.",
+    "servant": "Share draft plans with civil society groups early enough for their input to change something.",
+    "leader": "Support an ordinance that gives citizens a formal role, not just an invitation."
+   },
+   "line": "A seat at the table should not depend on who sits at the head of it.",
+   "world": {
+    "place": "Brazil, Porto Alegre",
+    "t": "Since 1989, residents of Porto Alegre have met in neighborhood assemblies to decide how part of the city budget is spent. The practice has since been adopted by more than 2,700 governments around the world."
+   }
+  },
+  {
+   "n": 5,
+   "pillar": "shared",
+   "title": "Listen on a schedule",
+   "principle": "A single town hall is an event. Trust grows when listening happens regularly, through channels people can use any day, and when people are told what changed because they spoke.",
+   "baguio": [
+    {
+     "t": "The city holds regular Kapihan sa Barangay sessions to meet residents in their own communities."
+    },
+    {
+     "t": "Through the Smart City Command Center, residents can send real-time requests for help, such as ambulance or police assistance, accidents and noise complaints."
+    },
+    {
+     "t": "A 2018 city ordinance adopted participatory legislation and requires surveys during public participation to check whether it is working."
+    }
+   ],
+   "try": {
+    "resident": "Raise one real issue through your LGU's hotline, app or barangay forum. Note whether you got a reply.",
+    "servant": "Log every concern you receive and the reply you gave. Report back what changed.",
+    "leader": "Hold the same listening session at the same time every month. Open each one with what changed since the last."
+   },
+   "line": "Listening that never reports back teaches people to stop talking.",
+   "world": {
+    "place": "Taiwan, the Join platform",
+    "t": "On Taiwan's Join platform, any petition that gathers 5,000 signatures within 60 days must receive a public response from the government agency in charge."
+   }
+  },
+  {
+   "n": 6,
+   "pillar": "shared",
+   "title": "Make room for the young",
+   "principle": "Young people bring energy and new questions. They also need real roles, training and responsibility, not just ceremonies.",
+   "baguio": [
+    {
+     "t": "The mayor directed that youth representatives be included in the city's boards, committees and other bodies."
+    },
+    {
+     "t": "In 2024, 28 supervisors from city departments completed the Emerging Leaders Program, which prepares middle managers for bigger roles."
+    },
+    {
+     "t": "The city institutionalized the Emerging Leaders Program in 2026 under Resolution 695, so it continues beyond the current administration."
+    }
+   ],
+   "try": {
+    "resident": "If you are young, find out how to join your Sangguniang Kabataan or a city board that takes youth members.",
+    "servant": "Mentor one younger colleague. Bring them to a meeting where real decisions are made.",
+    "leader": "Ask for a seat on a local board or committee, then prepare as if you were a voting member."
+   },
+   "line": "Do not wait for the future to hand young people a role.",
+   "world": {
+    "place": "Finland, youth councils",
+    "t": "Finland's Local Government Act requires every municipality to have a youth council, and to give it a real chance to influence planning and decisions."
+   }
+  },
+  {
+   "n": 7,
+   "pillar": "shared",
+   "title": "Make services easy, and help those left behind",
+   "principle": "A service that is hard to reach is a service only some people get. Simplify it, put it online, and keep people on hand for anyone the new system leaves behind.",
+   "baguio": [
+    {
+     "t": "The Anti-Red Tape Authority commended Baguio's electronic Business One-Stop Shop. The city was the 36th of more than 1,400 LGUs to comply fully."
+    },
+    {
+     "t": "Online registration and permit applications take about 20 minutes. Staff are assigned to help applicants who have trouble with the online system."
+    },
+    {
+     "t": "The Baguio In My Pocket Plus app brings city services and transparency tools together on one phone app."
+    }
+   ],
+   "try": {
+    "resident": "Try one service online. If it fails you, tell the office exactly where you got stuck.",
+    "servant": "Time one common transaction from start to finish. Remove one step that adds nothing.",
+    "leader": "Measure who is not using a service, not just how many are."
+   },
+   "line": "Easy for most is not the same as easy for all.",
+   "world": {
+    "place": "Estonia, e-government",
+    "t": "Estonia offers nearly all of its public services online, around the clock, through one login."
+   }
+  },
+  {
+   "n": 8,
+   "pillar": "answerable",
+   "title": "Use a ruler you did not make",
+   "principle": "An office that grades itself tends to give itself good marks. Outside standards, certifications and audits make results comparable and harder to bend.",
+   "baguio": [
+    {
+     "t": "City Hall passed its ISO 9001:2015 recertification audit for quality management."
+    },
+    {
+     "t": "The city is working toward ISO 37001, the international anti-bribery standard, with a roadmap supported by a grant from the British government."
+    },
+    {
+     "t": "The Open Data Portal is being updated using the Global Open Data Index, an outside benchmark, as its framework."
+    }
+   ],
+   "try": {
+    "resident": "Look up your LGU's latest annual audit report from the Commission on Audit and read the summary of findings.",
+    "servant": "Find one outside standard that covers your work and compare your office against it.",
+    "leader": "When you report progress, say which outside standard it was measured against."
+   },
+   "line": "A ruler you did not build is harder to bend.",
+   "world": {
+    "place": "The Open Government Partnership",
+    "t": "Every member of the Open Government Partnership, Baguio included, has its commitments reviewed by the Independent Reporting Mechanism, an outside body that publishes its findings."
+   }
+  },
+  {
+   "n": 9,
+   "pillar": "answerable",
+   "title": "Hire and promote on merit",
+   "principle": "An office is only as fair as the people in it. When hiring and promotion follow clear rules decided by a board, not by favors, the public gets the best person and staff can trust the system.",
+   "baguio": [
+    {
+     "t": "Recruitment and promotion decisions in Baguio's city government are delegated to a Personnel Selection Board and based on merit."
+    }
+   ],
+   "try": {
+    "resident": "Watch for job openings posted by your LGU. Public jobs should be open to everyone who qualifies.",
+    "servant": "Know your office's selection rules and how to raise a concern if they are not followed.",
+    "leader": "Never ask for a hire or promotion as a favor, and say no when you are asked."
+   },
+   "line": "Favors fill a post. Merit fills it well.",
+   "world": {
+    "place": "United States, 1883",
+    "t": "After a disappointed job seeker assassinated President Garfield, the United States passed the Pendleton Act, which required federal jobs to be awarded on merit and through competitive exams."
+   }
+  },
+  {
+   "n": 10,
+   "pillar": "answerable",
+   "title": "Share what works",
+   "principle": "A method proves itself when someone else can use it. Write down how it works, teach it, and let others improve it.",
+   "baguio": [
+    {
+     "t": "During COVID-19, Baguio's contact tracing teams of police and health workers, more than 600 personnel, were trained in cognitive interviewing and deployed within three hours of a positive result."
+    },
+    {
+     "t": "The World Health Organization commended the city's response and contact tracing strategy."
+    },
+    {
+     "t": "The city's team trained contact tracers in Cebu City, and other LGUs such as Navotas adopted the method."
+    }
+   ],
+   "try": {
+    "resident": "When your barangay solves a problem well, tell the next barangay how.",
+    "servant": "Write down one process you know well, so a new colleague could do it without you.",
+    "leader": "Offer to teach what worked, and ask another LGU to teach you what worked for them."
+   },
+   "line": "If only you can do it, it is not yet a system.",
+   "world": {
+    "place": "Spain, Barcelona",
+    "t": "Barcelona built Decidim, an open-source platform for citizen participation, and released it for anyone to use. Cities, regions and organizations around the world have since adopted it."
+   }
+  },
+  {
+   "n": 11,
+   "pillar": "answerable",
+   "title": "Make it outlast you",
+   "principle": "Habits leave with the people who have them. Reforms last when they are written into ordinances, budgets and the way offices run, so the next team inherits them.",
+   "baguio": [
+    {
+     "t": "In his 2026 State of the City Address, the mayor set out reforms meant to continue beyond his term."
+    },
+    {
+     "t": "A city ordinance made the circular economy framework for waste apply across all 128 barangays."
+    },
+    {
+     "t": "The People's Council was set up by ordinance in 2025, and the Emerging Leaders Program by council resolution in 2026, so neither depends on custom."
+    }
+   ],
+   "try": {
+    "resident": "Ask your council which reforms are written into ordinances and which depend on the current officials.",
+    "servant": "Turn one good practice in your office into a written procedure that is approved and filed.",
+    "leader": "Judge a reform by whether it would survive your leaving."
+   },
+   "line": "Build it so it stays when you go.",
+   "world": {
+    "place": "Brazil, Porto Alegre, again",
+    "t": "The city that invented participatory budgeting later suspended it, even as thousands of governments elsewhere kept the practice going. A good idea is not enough. It has to be built to stay."
+   }
+  },
+  {
+   "n": 12,
+   "pillar": "answerable",
+   "title": "Change course when the evidence changes",
+   "principle": "Changing your mind in public is not weakness. When new evidence shows a plan is wrong, say so, change it, and settle what the old plan promised.",
+   "baguio": [
+    {
+     "t": "After a zero-waste forum with experts and students, the city dropped the waste-to-energy plans it had pursued since 2019."
+    },
+    {
+     "t": "It shifted to reducing and reusing waste, and daily trash later fell by about 50 tons."
+    },
+    {
+     "t": "The change also left an existing agreement with a private plant to be settled, a reminder that a course correction needs paperwork as well as conviction."
+    }
+   ],
+   "world": {
+    "place": "Slovenia, Ljubljana",
+    "t": "In 2014, Ljubljana became the first European capital to set a zero-waste goal. By investing in separate collection and reuse, it avoided building an incinerator and now recycles around 70 percent of its waste."
+   },
+   "try": {
+    "resident": "If new facts change your view of a local project, say so at the next assembly and ask what the evidence shows.",
+    "servant": "When the data contradicts a plan you are running, write a one-page note on what changed and send it up.",
+    "leader": "Name one decision you would make differently today, and explain why in public."
+   },
+   "line": "Changing course on evidence is strength, not retreat."
+  },
+  {
+   "n": 13,
+   "pillar": "answerable",
+   "title": "Plan past the next election",
+   "principle": "The biggest risks to a city, like water, disasters and climate, arrive on timelines longer than any term of office. Plan for them anyway.",
+   "baguio": [
+    {
+     "t": "A UK-funded study projects a water supply gap of 117 million liters per day by 2055, and the city is now evaluating eight possible water sources."
+    },
+    {
+     "t": "Baguio joined the UN's Making Cities Resilient 2030 initiative and set a goal of full resilience status by 2026."
+    },
+    {
+     "t": "A four-year watershed management project is under way with the Philippine Disaster Resilience Foundation and Canada."
+    }
+   ],
+   "world": {
+    "place": "The Philippines, Makati",
+    "t": "Makati became only the second city in Asia to be named a Making Cities Resilient 2030 Resilience Hub, a role that commits it to mentor other cities on disaster risk reduction."
+   },
+   "try": {
+    "resident": "Ask your barangay what its disaster plan is for your street, and where the evacuation point is.",
+    "servant": "Add one 20-year risk, like water, landslides or heat, to the plans your office already makes.",
+    "leader": "For every major project, ask: what will this look like in 2050?"
+   },
+   "line": "Lead for the next generation, not just the next election."
+  },
+  {
+   "n": 14,
+   "pillar": "open",
+   "title": "Lead by example",
+   "principle": "People follow what leaders do, not what they post. Open your own records first, welcome scrutiny of your own projects, and step back when your roles collide.",
+   "baguio": [
+    {
+     "t": "In 2025, the mayor authorized anyone to access the City Assessor's records of his real properties and businesses in Baguio."
+    },
+    {
+     "t": "When a city project came under question, he asked the City Council to open a third-party investigation into it."
+    },
+    {
+     "t": "He stepped down as adviser to a national infrastructure commission, citing conflict-of-interest concerns, because that body would also review projects in Baguio."
+    }
+   ],
+   "world": {
+    "place": "Across the Philippines",
+    "t": "The Office of the Ombudsman reopened public access to officials' Statements of Assets, Liabilities and Net Worth, so that anyone can again request them."
+   },
+   "try": {
+    "resident": "Ask the officials you voted for whether they will make their asset declarations available to the public.",
+    "servant": "Declare any personal link to a supplier, applicant or case before you work on it.",
+    "leader": "Open your own records before you ask anyone else to open theirs."
+   },
+   "line": "Integrity is easiest to teach by showing it."
+  },
+  {
+   "n": 15,
+   "pillar": "shared",
+   "title": "Protect the people who speak up",
+   "principle": "Problems reach leaders through the people willing to raise them. Protect those people, or the problems stay hidden.",
+   "baguio": [
+    {
+     "t": "In 2024, the City Council passed an ordinance protecting people who are vilified for discussing civil rights issues."
+    },
+    {
+     "t": "The mayor has urged residents, especially the youth, to stand up against any form of corruption."
+    },
+    {
+     "t": "The People's Council gives civil society groups a formal, protected seat in local decisions."
+    }
+   ],
+   "world": {
+    "place": "The European Union, 2019",
+    "t": "The EU Whistleblower Protection Directive requires safe channels for reporting wrongdoing and protects the people who use them from retaliation."
+   },
+   "try": {
+    "resident": "Learn where to report a problem safely in your LGU, and share that with your neighbors.",
+    "servant": "If you see something wrong, write down what, when and who, and report it through a formal channel.",
+    "leader": "Thank the person who brings you bad news, publicly if they allow it."
+   },
+   "line": "If speaking up is risky, silence becomes policy."
+  },
+  {
+   "n": 16,
+   "pillar": "answerable",
+   "title": "Raise revenue fairly, and show where it goes",
+   "principle": "A city that cannot fund itself cannot keep its promises. Collect fairly, consult before raising, and show residents where every peso goes.",
+   "baguio": [
+    {
+     "t": "City revenues reached P3 billion in 2025, up 14 percent from the year before."
+    },
+    {
+     "t": "Business registrations rose to 27,992 in 2024, helped by an easier permit system."
+    },
+    {
+     "t": "When the executive proposed a 40 percent tax increase in 2023, the City Council sent it back and suggested 20 percent instead, after hearing from those affected."
+    }
+   ],
+   "world": {
+    "place": "Across the Philippines",
+    "t": "A national finance department study found that 60 percent of local property value schedules were outdated in 2021. A new national law now pushes all LGUs to keep property values current."
+   },
+   "try": {
+    "resident": "Look up how much your LGU collects and spends each year, and ask where your taxes went.",
+    "servant": "Make every fee and tax easy to understand, with the legal basis printed beside it.",
+    "leader": "Before any increase, publish what it will fund and hold a hearing where people can push back."
+   },
+   "line": "Fair taxes, openly spent, are what keep a city's promises."
+  }
+ ],
+ "blocks": [
+  {
+   "id": "transparency",
+   "name": "Transparency",
+   "short": "People can see",
+   "def": "People can see what government plans, spends and delivers, without having to ask.",
+   "signs": [
+    "Budgets, projects and contracts are posted where anyone can find them.",
+    "Data comes in files people can open and reuse.",
+    "Bad news is posted as readily as good news."
+   ],
+   "did": [
+    {
+     "t": "Joined the Open Government Partnership, one of only four Philippine LGUs to do so."
+    },
+    {
+     "t": "Runs an Open Data Portal covering infrastructure, budgets, health and traffic."
+    },
+    {
+     "t": "Partnered with the British Embassy on a roadmap to make infrastructure data public and useful."
+    }
+   ],
+   "hard": [
+    {
+     "t": "The mayor himself has said the hardest part of open data is not the technology but the willingness to open records such as contracts and bidding documents."
+    },
+    {
+     "t": "A P110-million tennis court and parking project drew public criticism for poor quality and a lack of transparency."
+    }
+   ],
+   "rep": [
+    "Publish the full project record (cost, contractor, timeline, status) when a contract is signed, not when questions start.",
+    "Start with what people ask about most: budgets, projects, permits.",
+    "Post data in open formats, with a named person who keeps each dataset current."
+   ],
+   "avoid": [
+    "Treating a portal or a new technology as the goal. Tools help only when people are willing to open the records.",
+    "Posting scanned PDFs no one can search or reuse."
+   ],
+   "q": "What did we publish this month that people would otherwise have had to request?",
+   "lessons": [
+    1,
+    2,
+    3,
+    14
+   ]
+  },
+  {
+   "id": "accountability",
+   "name": "Accountability",
+   "short": "Answer for results",
+   "def": "Officials answer for decisions and results, accept outside review, and fix what went wrong.",
+   "signs": [
+    "Audit findings are tracked until they are fixed, not just filed.",
+    "Contracts have penalties that are actually enforced.",
+    "Independent review is welcomed, not resisted."
+   ],
+   "did": [
+    {
+     "t": "Withheld P26.2 million in payments and imposed about P4.9 million in damages on the contractor for delays and defects in the tennis court project."
+    },
+    {
+     "t": "The mayor asked the City Council to open a third-party investigation into the project."
+    },
+    {
+     "t": "Pursuing ISO 37001 anti-bribery certification and passed ISO 9001 recertification."
+    }
+   ],
+   "hard": [
+    {
+     "t": "A state audit observation said the tennis court contract may have gone to a bidder whose technical expertise was not properly validated. The city later moved to terminate the contract."
+    }
+   ],
+   "rep": [
+    "Write penalties into every contract and enforce them on schedule.",
+    "Invite an independent review before critics demand one.",
+    "Check a bidder's past record and technical capacity, not only its paperwork."
+   ],
+   "avoid": [
+    "Treating scrutiny of your own work as an attack. Answer it in public, with documents.",
+    "Measuring accountability by statements instead of by findings that were fixed."
+   ],
+   "q": "Which open finding, complaint or audit observation did we close this month, and how do we know it is fixed?",
+   "lessons": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "participation",
+   "name": "Participation",
+   "short": "People take part",
+   "def": "Residents have a real, lasting role in planning, deciding and checking public work.",
+   "signs": [
+    "Citizen roles are written into ordinances.",
+    "Input arrives early enough to change the plan.",
+    "People are told what changed because they spoke."
+   ],
+   "did": [
+    {
+     "t": "Passed an ordinance in 2025 making the Baguio City People's Council a formal partner in local governance."
+    },
+    {
+     "t": "The People's Council now reviews the Annual Investment Program and the Gender and Development Plan before adoption."
+    },
+    {
+     "t": "Adopted participatory legislation by ordinance in 2018, with surveys to check whether participation works."
+    }
+   ],
+   "hard": [
+    {
+     "t": "An independent review found there is not yet a system to measure the People's Council's actual effect on policy."
+    }
+   ],
+   "rep": [
+    "Put participation into an ordinance, with clear roles and seats.",
+    "Share drafts while they can still change.",
+    "Measure participation by what it changed, not by attendance."
+   ],
+   "avoid": [
+    "Consultations held after decisions are already made.",
+    "Counting attendees as proof that people were heard."
+   ],
+   "q": "What did we change this quarter because residents or civil society told us to?",
+   "lessons": [
+    4,
+    5,
+    15
+   ]
+  },
+  {
+   "id": "integrity",
+   "name": "Integrity",
+   "short": "Public interest first",
+   "def": "Public office is used only for the public interest: no favors, no hidden interests, no conflicts left unmanaged.",
+   "signs": [
+    "Hiring and promotion follow published, merit-based rules.",
+    "Conflicts of interest are declared and managed openly.",
+    "Officials' assets can be checked by the public."
+   ],
+   "did": [
+    {
+     "t": "Recruitment and promotion are delegated to a Personnel Selection Board and based on merit."
+    },
+    {
+     "t": "In 2025 the mayor authorized anyone to access the City Assessor's records of his real properties and businesses in Baguio."
+    },
+    {
+     "t": "He resigned as adviser to a national infrastructure commission, citing conflict-of-interest concerns, because the commission would also investigate projects in Baguio."
+    }
+   ],
+   "hard": [
+    {
+     "t": "Integrity is tested hardest close to home: the tennis court contractor was later linked to a family at the center of a national flood control scandal, and the mayor faced questions about how the firm won the contract."
+    }
+   ],
+   "rep": [
+    "Delegate hiring to a selection board with published rules.",
+    "Declare and manage conflicts before they become headlines.",
+    "Run due diligence on contractors' ownership and history before award."
+   ],
+   "avoid": [
+    "Assuming a clean process guarantees a clean outcome. Check the people behind the paperwork.",
+    "Holding two roles that could judge each other."
+   ],
+   "q": "Where could someone reasonably see a conflict of interest in our work right now, and have we declared it?",
+   "lessons": [
+    9,
+    14
+   ]
+  },
+  {
+   "id": "responsiveness",
+   "name": "Responsiveness",
+   "short": "Act on time",
+   "def": "Government listens, acts quickly when it matters, and tells people what it did.",
+   "signs": [
+    "Concerns get a reply within a set time.",
+    "Emergencies have a tested response plan.",
+    "Listening happens on a schedule, not only in a crisis."
+   ],
+   "did": [
+    {
+     "t": "During COVID-19, contact tracing teams were deployed within three hours of a positive result."
+    },
+    {
+     "t": "The Smart City Command Center lets residents send real-time requests for help."
+    },
+    {
+     "t": "Regular Kapihan sa Barangay sessions take the city to residents."
+    }
+   ],
+   "hard": [
+    {
+     "t": "When the city considered adding automated features such as facial recognition to its cameras, councilors raised concerns about data security. Speed and safety tools need privacy rules first."
+    }
+   ],
+   "rep": [
+    "Set and publish response times for common requests.",
+    "Train mixed teams (health, police, social workers) for emergencies before they happen.",
+    "Report back what changed after each listening session."
+   ],
+   "avoid": [
+    "Deploying surveillance tools before publishing rules on who can see the data and for how long.",
+    "Hotlines that receive concerns but never close them."
+   ],
+   "q": "How long did it take us to answer residents this month, and which concerns are still open?",
+   "lessons": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "effectiveness",
+   "name": "Effectiveness",
+   "short": "Deliver well",
+   "def": "Public resources are raised fairly and used well, and decisions follow evidence.",
+   "signs": [
+    "Services are fast, simple and measured.",
+    "Revenue measures are updated on schedule.",
+    "Decisions change when the evidence changes."
+   ],
+   "did": [
+    {
+     "t": "Online business permits take about 20 minutes, and the city was commended for full compliance with the electronic one-stop shop."
+    },
+    {
+     "t": "City revenues reached P3 billion in 2025, up 14 percent from the year before."
+    },
+    {
+     "t": "After hearing from zero-waste experts, the city dropped waste-to-energy plans and shifted to reducing and reusing waste. Daily trash later fell by 50 tons."
+    }
+   ],
+   "hard": [
+    {
+     "t": "Before the current administration, Baguio's property values had not been generally revised since 1996, and the national finance department ordered an update."
+    },
+    {
+     "t": "When the waste-to-energy plan was dropped, an existing agreement with a private plant was left unresolved in public. Changing course is right when evidence says so, but the obligations need to be settled in writing too."
+    }
+   ],
+   "rep": [
+    "Time your most common transaction and cut one step each quarter.",
+    "Update revenue codes and property values on the schedule the law sets.",
+    "When evidence changes your mind, explain why and settle existing commitments openly."
+   ],
+   "avoid": [
+    "Letting revenue measures go stale until outsiders force an update.",
+    "Reversing course without explaining the evidence or the cost."
+   ],
+   "q": "Which service got faster or cheaper this quarter, and what evidence changed one of our decisions?",
+   "lessons": [
+    7,
+    8,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "inclusion",
+   "name": "Inclusion",
+   "short": "No one left out",
+   "def": "Every group, including the young, the poor, the far and the critical, can reach services and be heard safely.",
+   "signs": [
+    "The lowest barangay is reported beside the average.",
+    "New systems keep a human help desk.",
+    "Critics can speak without fear."
+   ],
+   "did": [
+    {
+     "t": "Staff are assigned to help applicants who struggle with the online permit system."
+    },
+    {
+     "t": "The mayor directed that youth representatives sit on city boards and committees."
+    },
+    {
+     "t": "The City Council passed a 2024 ordinance protecting people who are vilified for speaking up on civil rights."
+    }
+   ],
+   "hard": [
+    {
+     "t": "A study of youth governance in Baguio barangays found participation still held back by inactive members, tight budgets, and a lack of facilities and training."
+    }
+   ],
+   "rep": [
+    "Report every service by barangay, and the lowest one first.",
+    "Keep a person available wherever a process goes online.",
+    "Give youth and marginalized groups seats, budgets and training, not only invitations."
+   ],
+   "avoid": [
+    "Celebrating averages that hide the farthest places.",
+    "Inviting young people to ceremonies but not to decisions."
+   ],
+   "q": "Who did our services miss this month, and what will we do about it?",
+   "lessons": [
+    6,
+    7,
+    15
+   ]
+  },
+  {
+   "id": "continuity",
+   "name": "Continuity",
+   "short": "Built to last",
+   "def": "Good practices are written into rules and institutions, so they survive changes in leadership.",
+   "signs": [
+    "Reforms are ordinances, not memos.",
+    "Methods are documented and taught.",
+    "The next team inherits systems, not just stories."
+   ],
+   "did": [
+    {
+     "t": "In 2026, the mayor set out reforms meant to continue beyond his term."
+    },
+    {
+     "t": "The circular economy framework for waste was written into an ordinance covering all 128 barangays."
+    },
+    {
+     "t": "The Emerging Leaders Program, which trains middle managers, was institutionalized by council resolution."
+    }
+   ],
+   "hard": [
+    {
+     "t": "Elsewhere, the city that invented participatory budgeting later suspended it. Even celebrated practices can vanish if they rely on goodwill alone."
+    }
+   ],
+   "rep": [
+    "Turn each reform into an ordinance, a budget line and a written procedure.",
+    "Train the next layer of leaders now.",
+    "Document methods so other offices and LGUs can reuse them."
+   ],
+   "avoid": [
+    "Programs that depend on one official's instruction.",
+    "Handovers that pass on files but not know-how."
+   ],
+   "q": "If I left tomorrow, which of our reforms would still run next year?",
+   "lessons": [
+    10,
+    11,
+    13
+   ]
+  }
+ ],
+ "decide": [
+  {
+   "b": "transparency",
+   "q": "Can the public see this decision, its cost and its reasons?"
+  },
+  {
+   "b": "accountability",
+   "q": "Who answers for the result, and how will we know if it worked?"
+  },
+  {
+   "b": "participation",
+   "q": "Did the people affected have a say early enough to change it?"
+  },
+  {
+   "b": "integrity",
+   "q": "Does anyone involved stand to gain personally, and is that declared?"
+  },
+  {
+   "b": "responsiveness",
+   "q": "Does it answer a real need on a timeline people can rely on?"
+  },
+  {
+   "b": "effectiveness",
+   "q": "Is the evidence behind it clear, and is the money well spent?"
+  },
+  {
+   "b": "inclusion",
+   "q": "Who could be left out or harmed, and have we planned for them?"
+  },
+  {
+   "b": "continuity",
+   "q": "Will it survive the next election, and is it written down?"
+  }
+ ],
+ "updated": "December 2026"
+};
+
+</script>
+<script>
+/* Holding Ground, the practice chapter of the 7-Point Agenda page. Runs inside its own shadow root.
+   Plain JavaScript. Choices stay in this browser. */
+(function () {
+  "use strict";
+  var H = window.HG, L = H.lessons;
+  var host = document.getElementById("hg-root"), tpl = document.getElementById("hg-tpl");
+  if (!host || !tpl) return;
+  var root = host.attachShadow({ mode: "open" });
+  root.appendChild(tpl.content.cloneNode(true));
+  var $ = function (id) { return root.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var pill = {}; H.pillars.forEach(function (p) { pill[p.id] = p; });
+  var roleOf = function (id) { return H.roles.filter(function (r) { return r.id === id; })[0]; };
+
+  var KEY = "holding-ground-v2", mem = {};
+  function load() { try { var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; } catch (e) { return mem; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = S; } }
+  var S = load();
+  S.role = S.role || "resident"; S.seen = S.seen || {}; S.prac = S.prac || {};
+  S.bseen = S.bseen || {}; S.reviews = S.reviews || []; S.decide = S.decide || {};
+
+  var ICON = {
+    home: '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 15 16 6l11 9" stroke="#2F6A50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" stroke="#2F6A50" stroke-width="2" stroke-linejoin="round"/><path d="M14 26v-7h4v7" stroke="#E9B949" stroke-width="2" stroke-linejoin="round"/></svg>',
+    desk: '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="9" width="20" height="15" rx="3" stroke="#2F6A50" stroke-width="2"/><path d="M12 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#2F6A50" stroke-width="2"/><path d="M6 16h20" stroke="#E9B949" stroke-width="2"/></svg>',
+    spark: '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4v6M16 22v6M4 16h6M22 16h6" stroke="#2F6A50" stroke-width="2" stroke-linecap="round"/><path d="m8 8 3 3M21 21l3 3M24 8l-3 3M11 21l-3 3" stroke="#C2557A" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="3" stroke="#E9B949" stroke-width="2"/></svg>'
+  };
+
+  /* roles */
+  function renderRoles() {
+    $("roles").innerHTML = H.roles.map(function (r) {
+      return '<button type="button" class="role" role="radio" data-role="' + r.id + '" aria-checked="' + (S.role === r.id) + '">' + ICON[r.icon] + "<div><b>" + esc(r.label) + "</b><span>" + esc(r.hint) + "</span></div></button>";
+    }).join("");
+  }
+  function setRole(id, jump) {
+    S.role = id; save(); renderRoles(); renderKit();
+    if (jump) $("kit").scrollIntoView();
+  }
+  $("roles").addEventListener("click", function (e) { var b = e.target.closest("[data-role]"); if (b) setRole(b.dataset.role, true); });
+  $("roles").addEventListener("keydown", function (e) {
+    if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    var ids = H.roles.map(function (r) { return r.id; }), i = ids.indexOf(S.role);
+    i = (i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : ids.length - 1)) % ids.length;
+    setRole(ids[i], false); $("roles").querySelector('[data-role="' + S.role + '"]').focus();
+  });
+
+  /* field kit */
+  function renderKit() {
+    $("kit-tabs").innerHTML = H.roles.map(function (r) {
+      return '<button type="button" role="tab" data-kit="' + r.id + '" aria-selected="' + (S.role === r.id) + '">' + esc(r.label) + "</button>";
+    }).join("");
+    var k = H.kit[S.role];
+    $("kit-body").innerHTML =
+      '<div class="kc k-know"><h3><i style="background:#2F6A50"></i>What to know</h3><ul>' + k.know.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+      '<div class="kc k-practice"><h3><i style="background:#E9B949"></i>What to practice</h3><ul>' + k.practice.map(function (x, i) {
+        var id = "pr-" + S.role + "-" + i, on = !!S.prac[S.role + i];
+        return '<li><input type="checkbox" id="' + id + '" data-prac="' + S.role + i + '"' + (on ? " checked" : "") + '><label for="' + id + '">' + esc(x) + "</label></li>";
+      }).join("") + "</ul></div>" +
+      '<div class="kc k-watch"><h3><i style="background:#C2557A"></i>Watch for</h3><ul>' + k.watch.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+  }
+  $("kit-tabs").addEventListener("click", function (e) { var b = e.target.closest("[data-kit]"); if (b) setRole(b.dataset.kit, false); });
+  $("kit-body").addEventListener("change", function (e) { var k = e.target.dataset.prac; if (k) { S.prac[k] = e.target.checked; save(); } });
+
+  /* lesson tiles */
+  $("pillars").innerHTML = H.pillars.map(function (p) { return '<span><i style="background:' + p.color + '"></i><b style="color:#16221C">' + esc(p.name) + "</b> " + esc(p.tag) + "</span>"; }).join("");
+  function renderTiles() {
+    $("tiles").innerHTML = L.map(function (l, i) {
+      var p = pill[l.pillar], seen = !!S.seen[l.n];
+      return '<button type="button" class="tile' + (i === 0 ? " first" : "") + (seen ? " seen" : "") + '" data-story="' + l.n + '"><span class="ring" style="background:' + p.color + '"><span>' + l.n + "</span></span><b>" + esc(l.title) + "</b><small>" + (seen ? "Seen" : "Play") + " &middot; " + esc(p.name) + "</small></button>";
+    }).join("");
+  }
+
+  /* story viewer */
+  var story = $("story"), box = story.querySelector(".story-box"), cur = 0, fr = 0, lastFocus = null;
+  var FR = ["The idea", "In Baguio", "Elsewhere", "Your practice"];
+  var BG = { open: "linear-gradient(160deg,#173628 0%,#2F6A50 100%)", shared: "linear-gradient(160deg,#16352F 0%,#2B5F55 100%)", answerable: "linear-gradient(160deg,#12261D 0%,#24493A 100%)" };
+  var ACC = { open: "#CFE2D6", shared: "#FFE9A6", answerable: "#F8D3DF" };
+  function srcSup() { return ""; }
+  function paint() {
+    var l = L[cur], p = pill[l.pillar], html = "";
+    box.style.background = BG[l.pillar]; box.style.setProperty("--acc", ACC[l.pillar]);
+    $("st-bars").innerHTML = FR.map(function (_, i) { return '<i class="' + (i < fr ? "done" : "") + '"><b style="width:' + (i === fr ? "100%" : "") + '"></b></i>'; }).join("");
+    $("st-meta").textContent = "Lesson " + l.n + " of " + L.length + "  ·  " + p.name;
+    if (fr === 0) html = '<p class="k">' + FR[0] + '</p><h2 id="st-title">' + esc(l.title) + '</h2><p class="big">' + esc(l.principle) + "</p>";
+    if (fr === 1) html = '<p class="k">' + FR[1] + '</p><ul>' + l.baguio.map(function (b) { return "<li>" + esc(b.t) + srcSup(b.src) + "</li>"; }).join("") + "</ul>";
+    if (fr === 2) html = '<p class="k">' + FR[2] + '</p><p class="place">' + esc(l.world.place) + '</p><p class="big">' + esc(l.world.t) + srcSup(l.world.src) + "</p>";
+    if (fr === 3) {
+      var r = roleOf(S.role);
+      html = '<p class="k">' + FR[3] + '</p><div class="rolepick">' + H.roles.map(function (x) { return '<button type="button" data-srole="' + x.id + '" aria-pressed="' + (x.id === S.role) + '">' + esc(x.label) + "</button>"; }).join("") +
+        '</div><p class="big">' + esc(l.try[r.id]) + '</p><p class="line">' + esc(l.line) + "</p>";
+    }
+    $("st-prev").hidden = fr === 3; $("st-next").hidden = fr === 3;
+    var f = $("st-frame"); f.innerHTML = html; f.style.animation = "none"; void f.offsetWidth; f.style.animation = "";
+    if (fr !== 0 && !f.querySelector("#st-title")) f.insertAdjacentHTML("afterbegin", '<span class="sr" id="st-title">' + esc(l.title) + "</span>");
+    $("st-back").disabled = cur === 0 && fr === 0;
+    $("st-fwd").textContent = fr < 3 ? "Next" : (cur < L.length - 1 ? "Next lesson" : "Finish");
+    $("st-hint").textContent = fr < 3 ? FR[fr + 1] + " next" : "";
+  }
+  function openStory(n) {
+    sheetOpen();
+    if (story.hidden) lastFocus = root.activeElement;
+    cur = n - 1; fr = 0; S.seen[n] = true; save();
+    story.hidden = false; document.body.style.overflow = "hidden";
+    paint(); box.focus();
+    history.replaceState(null, "", "#lesson-" + n);
+  }
+  function closeStory() {
+    if (story.hidden) return;
+    story.hidden = true; if (!sheetIsOpen()) document.body.style.overflow = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    renderTiles();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function step(d) {
+    if (d > 0) {
+      if (fr < 3) fr++;
+      else if (cur < L.length - 1) { cur++; fr = 0; S.seen[cur + 1] = true; save(); history.replaceState(null, "", "#lesson-" + (cur + 1)); }
+      else { closeStory(); return; }
+    } else {
+      if (fr > 0) fr--;
+      else if (cur > 0) { cur--; fr = 3; history.replaceState(null, "", "#lesson-" + (cur + 1)); }
+    }
+    paint();
+  }
+  $("tiles").addEventListener("click", function (e) { var b = e.target.closest("[data-story]"); if (b) openStory(+b.dataset.story); });
+  $("st-next").addEventListener("click", function () { if (swiped) { swiped = false; return; } step(1); });
+  $("st-prev").addEventListener("click", function () { if (swiped) { swiped = false; return; } step(-1); });
+  $("st-fwd").addEventListener("click", function () { step(1); });
+  $("st-back").addEventListener("click", function () { step(-1); });
+  story.addEventListener("click", function (e) {
+    if (e.target === story || e.target.closest("[data-close]")) { closeStory(); return; }
+    var r = e.target.closest("[data-srole]"); if (r) { S.role = r.dataset.srole; save(); renderRoles(); renderKit(); paint(); return; }
+    var s = e.target.closest("[data-src]");
+    if (s) { e.preventDefault(); closeStory(); var t = $("src-" + (+s.dataset.src + 1)); if (t) { t.scrollIntoView({ block: "center" }); t.classList.add("hl"); setTimeout(function () { t.classList.remove("hl"); }, 2400); } }
+  });
+  var sx = null, swiped = false;
+  box.addEventListener("pointerdown", function (e) { sx = e.clientX; swiped = false; });
+  box.addEventListener("pointerup", function (e) { if (sx == null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) { swiped = true; step(dx < 0 ? 1 : -1); } });
+  document.addEventListener("keydown", function (e) {
+    if (story.hidden) return;
+    if (e.key === "Escape") closeStory();
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "Tab") {
+      var f = [].filter.call(box.querySelectorAll("button,a[href]"), function (x) { return !x.disabled && !x.classList.contains("tap"); });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && root.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && root.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  /* the sheet that holds Holding Ground over the tracker */
+  var sheet = document.getElementById("hg-sheet"), sheetFocus = null;
+  function sheetIsOpen() { return sheet.classList.contains("on"); }
+  function sheetOpen() {
+    if (sheetIsOpen()) return;
+    sheetFocus = document.activeElement;
+    sheet.classList.add("on"); sheet.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { if (story.hidden && drawer.hidden) document.getElementById("hg-close").focus(); }, 60);
+  }
+  function sheetClose() {
+    if (!sheetIsOpen()) return;
+    sheet.classList.remove("on"); sheet.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (/^#(lesson|block)-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    if (sheetFocus && sheetFocus.focus) sheetFocus.focus();
+  }
+  document.getElementById("hg-open").addEventListener("click", function () { sheetOpen(); document.getElementById("hg-scroll").scrollTop = 0; });
+  document.getElementById("hg-close").addEventListener("click", sheetClose);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && sheetIsOpen() && story.hidden && drawer.hidden) sheetClose();
+  }, true);
+
+  /* chapter navigation */
+  $("chapnav").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) $(b.dataset.go).scrollIntoView({ behavior: "smooth" }); });
+
+  /* open from the agenda page */
+  window.HGopen = { block: function (id) { openBlock(id); }, lesson: function (n) { openStory(n); } };
+
+  /* building blocks wheel */
+  var B = H.blocks, NS = "http://www.w3.org/2000/svg";
+  function arc(a0, a1, r0, r1) {
+    var p = function (r, a) { return [Math.cos(a) * r, Math.sin(a) * r]; };
+    var A = p(r1, a0), Bp = p(r1, a1), C = p(r0, a1), D = p(r0, a0), big = a1 - a0 > Math.PI ? 1 : 0;
+    return "M" + A + "A" + r1 + "," + r1 + " 0 " + big + " 1 " + Bp + "L" + C + "A" + r0 + "," + r0 + " 0 " + big + " 0 " + D + "Z";
+  }
+  function renderWheel() {
+    var svg = $("wheel"), n = B.length, step = 2 * Math.PI / n, gap = 0.012, out = "";
+    var fills = ["#DCEBE1", "#CFE2D6"];
+    B.forEach(function (b, i) {
+      var a0 = -Math.PI / 2 + i * step + gap, a1 = a0 + step - 2 * gap, mid = (a0 + a1) / 2;
+      var lx = Math.cos(mid) * 172, ly = Math.sin(mid) * 172, dx = Math.cos(mid) * 8, dy = Math.sin(mid) * 8;
+      var words = [b.name];
+      var dot = S.bseen[b.id] ? '<circle class="dot" cx="' + Math.cos(mid) * 252 + '" cy="' + Math.sin(mid) * 252 + '" r="5" fill="#E0A82E"/>' : "";
+      out += '<g class="seg" tabindex="0" role="button" aria-label="' + esc(b.name) + ": " + esc(b.short) + '. Open playbook" data-block="' + b.id + '" style="--dx:' + dx + "px;--dy:" + dy + 'px">' +
+        '<path d="' + arc(a0, a1, 100, 240) + '" fill="' + fills[i % 2] + '"/>' +
+        '<text x="' + lx + '" y="' + (ly - (words.length - 1) * 8) + '" text-anchor="middle" dominant-baseline="middle">' + words.map(function (w, k) { return '<tspan x="' + lx + '" dy="' + (k ? 17 : 0) + '">' + esc(w) + "</tspan>"; }).join("") + "</text>" + dot + "</g>";
+    });
+    out += '<g class="hub"><circle r="88" fill="#173628"/><text y="-8" font-size="13" font-weight="600" fill="#FFD97A" letter-spacing="2">HOLDING UP</text><text y="16" font-size="22" font-weight="300">public trust</text></g>';
+    svg.innerHTML = out;
+    $("wheel-list").innerHTML = B.map(function (b) {
+      return '<li><button type="button" data-block="' + b.id + '" class="' + (S.bseen[b.id] ? "seen" : "") + '"><b>' + esc(b.name) + "</b><span>" + esc(b.short) + "</span></button></li>";
+    }).join("");
+  }
+  var style = document.createElement("style");
+  style.textContent = ".seg:hover path,.seg:focus-visible path,.seg.on path{transform:translate(var(--dx),var(--dy))}.seg text{transition:transform .35s}.seg:hover text,.seg.on text{transform:translate(var(--dx),var(--dy))}";
+  root.appendChild(style);
+
+  /* drawer */
+  var drawer = $("drawer"), dpanel = drawer.querySelector(".d-panel"), dcur = -1, dFocus = null;
+  function supOf() { return ""; }
+  function openBlock(id) {
+    sheetOpen();
+    var i = B.map(function (b) { return b.id; }).indexOf(id); if (i < 0) return;
+    if (drawer.hidden) dFocus = root.activeElement;
+    dcur = i; var b = B[i]; S.bseen[id] = true; save();
+    var li = function (arr) { return arr.map(function (x) { return "<li>" + (typeof x === "string" ? esc(x) : esc(x.t) + supOf(x.src)) + "</li>"; }).join(""); };
+    var prev = B[(i + B.length - 1) % B.length], next = B[(i + 1) % B.length];
+    $("d-body").innerHTML =
+      '<p class="d-kick">Building block ' + (i + 1) + " of " + B.length + '</p><h2 id="d-title">' + esc(b.name) + '</h2><p class="d-def">' + esc(b.def) + "</p>" +
+      '<div class="d-sec"><h3>Signs it is working</h3><ul>' + li(b.signs) + "</ul></div>" +
+      '<div class="d-sec did"><h3>What Baguio did</h3><ul>' + li(b.did) + "</ul></div>" +
+      '<div class="d-sec hard"><h3>Where it got hard</h3><ul>' + li(b.hard) + "</ul></div>" +
+      '<div class="d-two"><div class="d-sec rep"><h3>Replicate the good</h3><ul>' + li(b.rep) + '</ul></div><div class="d-sec avoid"><h3>Avoid</h3><ul>' + li(b.avoid) + "</ul></div></div>" +
+      '<p class="d-q"><b>Ask yourself</b>' + esc(b.q) + "</p>" +
+      '<div class="d-sec"><h3>Related lessons</h3><div class="d-links">' + b.lessons.map(function (n) { return '<button type="button" data-dstory="' + n + '">' + n + ". " + esc(L[n - 1].title) + "</button>"; }).join("") + "</div></div>" +
+      '<div class="d-nav"><button type="button" class="link-btn" data-block="' + prev.id + '">&larr; ' + esc(prev.name) + '</button><button type="button" class="link-btn" data-block="' + next.id + '">' + esc(next.name) + " &rarr;</button></div>";
+    drawer.hidden = false; document.body.style.overflow = "hidden"; dpanel.scrollTop = 0; dpanel.focus();
+    [].forEach.call($("wheel").querySelectorAll(".seg"), function (g) { g.classList.toggle("on", g.dataset.block === id); });
+    history.replaceState(null, "", "#block-" + id);
+  }
+  function closeBlock() {
+    if (drawer.hidden) return;
+    drawer.hidden = true; if (!sheetIsOpen()) document.body.style.overflow = ""; renderWheel();
+    history.replaceState(null, "", location.pathname + location.search);
+    if (dFocus && dFocus.focus && (root.contains(dFocus) || document.contains(dFocus))) dFocus.focus();
+  }
+  $("wheel").addEventListener("click", function (e) { var g = e.target.closest("[data-block]"); if (g) openBlock(g.dataset.block); });
+  $("wheel").addEventListener("keydown", function (e) { var g = e.target.closest("[data-block]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openBlock(g.dataset.block); } });
+  $("wheel-list").addEventListener("click", function (e) { var g = e.target.closest("[data-block]"); if (g) openBlock(g.dataset.block); });
+  drawer.addEventListener("click", function (e) {
+    if (e.target.closest("[data-dclose]")) { closeBlock(); return; }
+    var nb = e.target.closest("[data-block]"); if (nb) { openBlock(nb.dataset.block); return; }
+    var st = e.target.closest("[data-dstory]"); if (st) { closeBlock(); openStory(+st.dataset.dstory); return; }
+    var sr = e.target.closest("[data-dsrc]");
+    if (sr) { e.preventDefault(); closeBlock(); var t = $("src-" + (+sr.dataset.dsrc + 1)); if (t) { t.scrollIntoView({ block: "center" }); t.classList.add("hl"); setTimeout(function () { t.classList.remove("hl"); }, 2400); } }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (drawer.hidden) return;
+    if (e.key === "Escape") closeBlock();
+    else if (e.key === "Tab") {
+      var f = dpanel.querySelectorAll("button,a[href]"); if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && root.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && root.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  /* monthly review */
+  var now = new Date(), MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var monthIdx = (now.getFullYear() * 12 + now.getMonth()) % B.length, weekNo = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 6048e5);
+  var fIdx = monthIdx;
+  function renderFocus() {
+    var b = B[fIdx], ins = b.rep[weekNo % b.rep.length];
+    $("focus").innerHTML = '<span class="when">' + (fIdx === monthIdx ? "Focus for " + MONTHS[now.getMonth()] + " " + now.getFullYear() : "Focus you chose") + "</span>" +
+      "<h3><b>" + esc(b.name) + "</b></h3>" +
+      '<p class="ins"><b>This week\'s practice:</b> ' + esc(ins) + "</p>" +
+      '<p class="q">' + esc(b.q) + "</p>" +
+      '<label class="sr" for="rev-note">Your notes</label><textarea id="rev-note" placeholder="What did you notice? What will you do differently next month?"></textarea>' +
+      '<div class="row"><button type="button" class="btn-d" id="rev-save">Save to my record</button><button type="button" class="link-btn" data-block="' + b.id + '">Open the ' + esc(b.name) + ' playbook</button><span class="small-note" id="rev-msg" aria-live="polite" style="margin:0"></span></div>' +
+      '<div class="switch" role="group" aria-label="Choose another focus">' + B.map(function (x, i) { return '<button type="button" data-focus="' + i + '" aria-pressed="' + (i === fIdx) + '">' + esc(x.name) + "</button>"; }).join("") + "</div>";
+  }
+  $("focus").addEventListener("click", function (e) {
+    var f = e.target.closest("[data-focus]"); if (f) { fIdx = +f.dataset.focus; renderFocus(); return; }
+    var ob = e.target.closest("[data-block]"); if (ob) { openBlock(ob.dataset.block); return; }
+    if (e.target.id === "rev-save") {
+      var t = $("rev-note").value.trim(); if (!t) { $("rev-msg").textContent = "Write a note first."; return; }
+      S.reviews.unshift({ d: new Date().toISOString().slice(0, 10), b: B[fIdx].id, t: t.slice(0, 2000) }); save();
+      $("rev-note").value = ""; $("rev-msg").textContent = "Saved on this device."; renderHistory();
+    }
+  });
+  function renderDecide() {
+    $("decide").innerHTML = H.decide.map(function (d, i) {
+      var bn = B.filter(function (b) { return b.id === d.b; })[0].name;
+      return '<li><label><input type="checkbox" data-dec="' + i + '"' + (S.decide[i] ? " checked" : "") + "><span><b>" + esc(bn) + "</b>" + esc(d.q) + "</span></label></li>";
+    }).join("") + '<li style="border:0"><p class="count" id="dec-count"></p></li>';
+    var c = H.decide.filter(function (_, i) { return S.decide[i]; }).length;
+    $("dec-count").textContent = c === H.decide.length ? "All eight answered. Ready to decide." : c + " of " + H.decide.length + " answered with confidence.";
+  }
+  $("decide").addEventListener("change", function (e) { var i = e.target.dataset.dec; if (i != null) { S.decide[i] = e.target.checked; save(); renderDecide(); } });
+  $("decide-reset").addEventListener("click", function () { S.decide = {}; save(); renderDecide(); });
+  function renderHistory() {
+    if (!S.reviews.length) { $("history").innerHTML = ""; return; }
+    $("history").innerHTML = "<h3>My record</h3><ol class=\"timeline\">" + S.reviews.map(function (r, i) {
+      var b = B.filter(function (x) { return x.id === r.b; })[0] || { name: r.b };
+      return '<li><span class="d">' + esc(r.d) + '</span> &middot; <span class="b">' + esc(b.name) + '</span><button type="button" class="del" data-del="' + i + '">Remove</button><p>' + esc(r.t) + "</p></li>";
+    }).join("") + '</ol><div class="hist-actions"><button type="button" class="link-btn" id="hist-dl">Download my record</button></div>';
+  }
+  $("history").addEventListener("click", function (e) {
+    var d = e.target.closest("[data-del]"); if (d) { S.reviews.splice(+d.dataset.del, 1); save(); renderHistory(); return; }
+    if (e.target.id === "hist-dl") {
+      var txt = "HOLDING GROUND: MY RECORD\n\n" + S.reviews.map(function (r) { var b = B.filter(function (x) { return x.id === r.b; })[0]; return r.d + "  " + (b ? b.name : r.b) + "\n" + r.t + "\n"; }).join("\n");
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" })); a.download = "holding-ground-my-record.txt";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+  });
+  if ($("updated")) $("updated").textContent = H.updated;
+
+  renderWheel(); renderFocus(); renderDecide(); renderHistory();
+  renderRoles(); renderKit(); renderTiles();
+  function fromHash() {
+    var m = /^#lesson-(\d+)$/.exec(location.hash); if (m && L[+m[1] - 1]) openStory(+m[1]);
+    var k = /^#block-([a-z]+)$/.exec(location.hash); if (k) openBlock(k[1]);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 })();
 
 </script>
