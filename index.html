@@ -382,6 +382,12 @@ footer .flogos img{height:44px;width:auto;display:block}
 @media (max-width:640px){.hg-bar{padding:8px 14px}.hg-bar span{display:none}.hg-bar .btn{font-size:13px;padding:6px 12px}}
 @media (prefers-reduced-motion:reduce){.hg-sheet,.hg-sheet.on{transition:none}}
 
+/* version notice */
+.v1-banner{background:#FBEBC0;border-bottom:1px solid #F0D98C;color:#123E2E;font-size:14px;position:relative;z-index:2}
+.v1-banner .wrap{display:flex;align-items:center;gap:12px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.v1-banner b{background:#123E2E;color:#FFD97A;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+@media (max-width:640px){.v1-banner{font-size:13px}.v1-banner .wrap{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -394,6 +400,7 @@ footer .flogos img{height:44px;width:auto;display:block}
   </nav>
  </div>
 </header>
+<div class="v1-banner" role="note"><div class="wrap"><b>Version 1</b><span>This tracker is still being populated with data. Some figures will change as the city adds new results.</span></div></div>
 
 <section class="hero" id="top" aria-labelledby="h1">
  <div class="wrap">
@@ -458,17 +465,18 @@ footer .flogos img{height:44px;width:auto;display:block}
 
 <section id="message" class="message" style="margin-top:80px">
  <div class="wrap">
+  <div class="internal" data-internal><span data-icon="lock"></span>Draft Message for Guidance of Mayor Benjie</div>
   <span class="kicker">A message from the City Mayor</span>
   <div class="msg" style="margin-top:22px">
    <div class="mark" aria-hidden="true">&ldquo;</div>
    <div>
     <blockquote>
      <p>When I took my oath for this final term, I promised you a clean, honest and open government. Part of keeping that promise is simple: you should never have to guess how your city is doing.</p>
-     <p>Today we keep that promise with <span data-k="total">53</span> measures of progress, every one of them open to you. Of the <span data-k="chk">30</span> we can check, <span data-k="met">16</span> have reached their targets. Some have not yet. And <span data-k="away">6</span> have slipped below where we started, among them road safety and keeping our young people in school. We will not hide those. They are not a verdict on our people. They are a map of where we work next.</p>
+     <p>Today we keep that promise with <span data-k="total">53</span> measures of progress, every one of them open to you. Of the <span data-k="chk">30</span> we can check, <span data-k="met">16</span> have reached their targets. Some have not yet. And <span data-k="away">6</span> have slipped below where we started, among them road safety and keeping our young people in school. We will not hide those. They are not a verdict on our people. They are a map of where we must do more.</p>
      <p>Behind every number is a person. The health worker who walked one more barangay. The teacher who stayed after class. The engineer, the traffic aide and every staff member who stayed late until the work was done. The volunteers who gave weekends they did not owe anyone. And you, the people of Baguio, who never stopped believing in this city.</p>
      <p>This is what I call <strong>open-book service</strong>: we show our work, we own our results, and we invite you in. Read it. Question it. Tell us which numbers matter most to you, and work with us to move them. We will keep this page updated, so you can judge us not by what we say, but by what we do.</p>
      <p>Baguio was here long before any of us held office, and it will be here long after. This work did not begin with us, and it will not end with us. Every generation of Baguio has added to what it was given, and ours will hand it on stronger: greener, fairer and more open than we found it, with a clear record for those who follow.</p>
-     <p>So that this work can continue, we have written down what we learned along the way, what worked and what was hard, in <strong>Holding Ground</strong>: a field guide for whoever serves next, in Baguio or anywhere.</p>
+     <p>So that this work can continue, I have written down what we learned along the way, what worked and what was hard, in <strong>Holding Ground</strong>: a field guide for whoever serves next, in Baguio or anywhere.</p>
      <p class="close">We do the hard work. We do it in the open. And we do it together. That is who we are. That is Baguio.</p>
     </blockquote>
     <div class="by"><span class="line" aria-hidden="true"></span><div><b>Benjamin B. Magalong</b><span>City Mayor of Baguio</span></div></div>
@@ -1031,6 +1039,49 @@ h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
 .chapnav{display:flex;flex-wrap:wrap;gap:6px;margin:34px 0 0}
 .chapnav button{border:1px solid rgba(18,62,46,.18);background:rgba(255,255,255,.6);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--gd)}
 .chapnav button:hover{background:#fff;border-color:var(--gd)}
+.focus .ins .link-btn{margin-left:6px;font-size:14px;white-space:nowrap}
+.prac{background:rgba(255,255,255,.55);border-radius:22px;padding:20px 22px 18px;margin:0 0 26px;max-width:660px}
+.prac .ins{margin:0 0 14px}
+.prac-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pr-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--gd);color:#fff;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;box-shadow:0 6px 16px rgba(18,62,46,.18);transition:transform .15s,background .15s}
+.pr-btn:hover{background:var(--g);transform:translateY(-1px)}
+.pr-btn svg{color:var(--ym)}
+.prac-dots{display:inline-flex;gap:5px}
+.prac-dots i{width:8px;height:8px;border-radius:50%;background:rgba(18,62,46,.2)}
+.prac-dots i.on{background:var(--gd);width:20px;border-radius:6px}
+.prac-count{font-size:13.5px;color:var(--mute)}
+
+/* youth leaders' corner */
+.ythemes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 28px}
+.ythemes button{border:1px solid rgba(18,62,46,.18);background:rgba(255,255,255,.55);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;color:var(--gd)}
+.ythemes button[aria-pressed="true"]{background:var(--gd);border-color:var(--gd);color:#fff}
+.ygrid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:start}
+.pocket{position:relative;background:#fff;border-radius:36px 36px 36px 10px;padding:40px 42px 34px;box-shadow:0 24px 60px rgba(180,72,110,.12);animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.pocket .th{font-size:13px;font-weight:600;color:var(--p);display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.pocket .th::before{content:"";width:22px;height:2px;background:var(--p)}
+.pocket h3{font-size:clamp(28px,3.4vw,40px);font-weight:300;letter-spacing:-.025em;line-height:1.1;margin:0 0 18px}
+.pocket .in{font-size:18.5px;line-height:1.55;margin:0 0 22px;color:var(--ink)}
+.pocket .rec{border-left:3px solid var(--g);padding:2px 0 2px 16px;margin:0 0 20px;font-size:15.5px;color:#39443E}
+.pocket .rec b,.pocket .try b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.pocket .try{background:var(--yt);border-radius:16px;padding:14px 16px;font-size:16px;font-weight:600;color:var(--gd);margin:0 0 24px}
+.pocket .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pk-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--gd);color:#fff;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;box-shadow:0 6px 16px rgba(18,62,46,.18)}
+.pk-btn:hover{background:var(--g)}
+.pk-btn svg{color:var(--ym)}
+.pk-ghost{border:1.5px solid rgba(18,62,46,.2);background:transparent;color:var(--gd);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600}
+.pk-ghost[aria-pressed="true"]{background:var(--pt);border-color:var(--p);color:#8A2D4E}
+.pindex{list-style:none;margin:0;padding:0;counter-reset:pk}
+.pindex li{border-top:1px solid rgba(18,62,46,.14)}
+.pindex li:last-child{border-bottom:1px solid rgba(18,62,46,.14)}
+.pindex button{width:100%;display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;border:0;background:none;text-align:left;padding:12px 4px;font-size:15.5px;color:var(--gd);transition:padding .2s,background .2s}
+.pindex button:hover{padding-left:12px;background:linear-gradient(90deg,rgba(255,255,255,.7),transparent)}
+.pindex button i{width:9px;height:9px;border-radius:50%;background:rgba(18,62,46,.18)}
+.pindex button[aria-current="true"]{font-weight:700}
+.pindex button[aria-current="true"] i{background:var(--p)}
+.pindex .kept{font-size:12px;font-weight:700;color:var(--p)}
+.pempty{color:var(--mute);font-size:15px;padding:14px 0}
+@media (max-width:980px){.ygrid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){.pocket{padding:28px 22px 24px;border-radius:28px 28px 28px 8px}.pocket .in{font-size:17px}}
 
 </style>
 
@@ -1042,7 +1093,7 @@ h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
       <p class="ask">Start as</p>
       <div class="roles" id="roles" role="radiogroup" aria-label="Choose who you are"></div>
       <div class="chapnav" id="chapnav" aria-label="In this chapter">
-        <button type="button" data-go="blocks">Building blocks</button><button type="button" data-go="review">Monthly review</button><button type="button" data-go="kit">Field kit</button><button type="button" data-go="lessons">Lessons</button>
+        <button type="button" data-go="blocks">Building blocks</button><button type="button" data-go="review">Monthly review</button><button type="button" data-go="youth">Youth corner</button><button type="button" data-go="kit">Field kit</button><button type="button" data-go="lessons">Lessons</button>
       </div>
     </div>
     <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220V150c80-20 160-70 250-60s150 60 240 50 140-80 230-90 160 40 250 40 150-60 240-70 150 20 230 40v160z" fill="#E5F0E7"/><path d="M0 220v-40c110-10 200-50 300-40s170 40 270 30 160-50 260-50 170 40 280 40 200-40 330-30v90z" fill="#F3F1E6"/></svg>
@@ -1086,10 +1137,27 @@ h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
     </div>
   </section>
 
-  <section id="kit" class="kit-sec">
+  <section id="youth" class="tint-p">
     <div class="wrap">
       <div class="sec-head">
         <span class="no">03</span>
+        <div>
+          <h2>Youth leaders' corner.</h2>
+          <p class="lede">Pockets of insight for young leaders, from Baguio's record and the long practice of public service. Check in anytime, take one with you, and keep the ones that speak to you.</p>
+        </div>
+      </div>
+      <div class="ythemes" id="ythemes" role="group" aria-label="Choose a theme"></div>
+      <div class="ygrid">
+        <article class="pocket" id="pocket" aria-live="polite"></article>
+        <ol class="pindex" id="pindex"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="kit" class="kit-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">04</span>
         <div>
           <h2>Your field kit.</h2>
           <p class="lede" id="kit-lede">What you need to know, what to practice, and what to watch for.</p>
@@ -1103,7 +1171,7 @@ h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
   <section id="lessons">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">04</span>
+        <span class="no">05</span>
         <div>
           <h2>Sixteen lessons. <span class="soft">One minute each.</span></h2>
           <p class="lede">Each lesson is a short story: the idea, what Baguio did, how it looks elsewhere in the world, and what you can practice. Tap to play.</p>
@@ -1704,7 +1772,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 
 </script>
 <script>
-/* Holding Ground: building blocks, review, field kit and lessons. */
+/* Holding Ground: building blocks, review, youth corner, field kit and lessons. */
 window.HG = {
  "roles": [
   {
@@ -2278,6 +2346,13 @@ window.HG = {
     2,
     3,
     14
+   ],
+   "practices": [
+    "Post one document this week that people usually have to request.",
+    "Before any announcement, ask: could a resident find the full record behind this in two minutes?",
+    "Publish the plan before the work starts, not only the photo when it ends.",
+    "Put a date and a named contact on everything you publish, so people know it is current and who to ask.",
+    "When a number is bad, publish it anyway, with what you are doing about it."
    ]
   },
   {
@@ -2319,6 +2394,13 @@ window.HG = {
    "lessons": [
     8,
     11
+   ],
+   "practices": [
+    "List every open audit finding or complaint you own, and set a date to close each one.",
+    "Ask someone outside your office to check one result you are proud of.",
+    "When something goes wrong, say what happened, who is responsible and what changes next, in that order.",
+    "Enforce one deadline or penalty you have been letting slide.",
+    "Write down what success looks like before a project starts, so it can be checked later."
    ]
   },
   {
@@ -2361,6 +2443,13 @@ window.HG = {
     4,
     5,
     15
+   ],
+   "practices": [
+    "Show one draft plan to the people it affects while it can still change.",
+    "After every consultation, tell people what changed because of what they said, and what did not and why.",
+    "Invite someone who is usually not in the room: a vendor, a student, a senior citizen.",
+    "Hold the meeting where people already are, at a time they can actually come.",
+    "Before you decide, ask: who else should be deciding this with us?"
    ]
   },
   {
@@ -2402,6 +2491,13 @@ window.HG = {
    "lessons": [
     9,
     14
+   ],
+   "practices": [
+    "Declare any personal connection to a decision before you take part in it.",
+    "Say no to one favor this week, politely and on the record.",
+    "Make sure every hire or promotion you touch follows the written rules, even when it is inconvenient.",
+    "Ask yourself: would I be comfortable if this decision were on the front page?",
+    "Keep gifts, meals and invitations connected to your work on a simple written log."
    ]
   },
   {
@@ -2443,6 +2539,13 @@ window.HG = {
    "lessons": [
     5,
     10
+   ],
+   "practices": [
+    "Answer every message you received this week, even if the answer is \"not yet, and here is when.\"",
+    "Pick one common request, set a response time you can keep, and publish it.",
+    "Close the loop: tell one person what happened to the concern they raised.",
+    "Go through one service as a resident would, from start to finish.",
+    "Check your plan for the next emergency: who calls whom, and in what order."
    ]
   },
   {
@@ -2489,6 +2592,13 @@ window.HG = {
     8,
     12,
     16
+   ],
+   "practices": [
+    "Time one routine process and remove one step that adds nothing.",
+    "Before spending, ask what result the money is meant to buy, and how you will know.",
+    "Stop one activity that no longer serves its purpose.",
+    "Look at the evidence behind a decision you made months ago. Would you make it again?",
+    "Spend an hour with the staff who deliver a service and ask what slows them down."
    ]
   },
   {
@@ -2531,6 +2641,13 @@ window.HG = {
     6,
     7,
     15
+   ],
+   "practices": [
+    "Find the barangay, group or person your service reached least, and ask why.",
+    "Read your latest public notice aloud. Would someone without a college degree understand it?",
+    "Keep a person available beside every online service.",
+    "Give a young person or a newcomer a real task, not only a seat.",
+    "Ask the people who disagree with you to speak first."
    ]
   },
   {
@@ -2573,6 +2690,13 @@ window.HG = {
     10,
     11,
     13
+   ],
+   "practices": [
+    "Write down one thing only you know how to do, so someone else can do it.",
+    "Turn one good habit in your office into a written, approved procedure.",
+    "Train your successor as if you were leaving next month.",
+    "Check that each reform you care about has a rule, a budget line and an owner.",
+    "Leave every file and process in a state the next person can use on day one."
    ]
   }
  ],
@@ -2610,7 +2734,138 @@ window.HG = {
    "q": "Will it survive the next election, and is it written down?"
   }
  ],
- "updated": "December 2026"
+ "updated": "December 2026",
+ "youth": {
+  "themes": [
+   {
+    "id": "criticism",
+    "name": "Handling criticism"
+   },
+   {
+    "id": "trust",
+    "name": "Earning trust"
+   },
+   {
+    "id": "pressure",
+    "name": "Deciding under pressure"
+   },
+   {
+    "id": "people",
+    "name": "Leading people"
+   },
+   {
+    "id": "self",
+    "name": "Staying grounded"
+   }
+  ],
+  "pockets": [
+   {
+    "theme": "criticism",
+    "title": "Separate the critic from the criticism",
+    "insight": "Criticism often arrives in an unfair tone. Look past the tone and ask: is any part of this true? Fix that part, even if you never agree with the rest.",
+    "record": "When a city project was questioned, the mayor asked the City Council to open a third-party investigation instead of only defending it.",
+    "try": "The next time you are criticized, write down the one part that might be true."
+   },
+   {
+    "theme": "criticism",
+    "title": "Answer with documents, not adjectives",
+    "insight": "A calm record outlasts a heated reply. When you are challenged, show the papers, the numbers and the dates. Let people judge for themselves.",
+    "record": "When a contractor fell behind, the city withheld payments and imposed damages, and said so publicly.",
+    "try": "Reply to one criticism this month with a record, not an opinion."
+   },
+   {
+    "theme": "criticism",
+    "title": "Sleep on it before you answer",
+    "insight": "The fastest reply is rarely the best one. Give yourself a night before responding to an attack, especially online. Most fires burn out faster when you do not add to them.",
+    "record": null,
+    "try": "Draft your reply, then read it again the next morning before sending."
+   },
+   {
+    "theme": "trust",
+    "title": "Go first",
+    "insight": "If you want others to open their records, open yours first. People follow what leaders do, not what they post.",
+    "record": "The mayor authorized anyone to access the City Assessor's records of his own properties and businesses in Baguio.",
+    "try": "Share one thing about your own work that others usually have to ask for."
+   },
+   {
+    "theme": "trust",
+    "title": "Admit what you do not know yet",
+    "insight": "Saying \"we do not know yet\" feels risky, but it builds more trust than a confident guess that turns out wrong.",
+    "record": "In the field study behind this guide, unclear items were flagged openly instead of forced into neat boxes. One flag later caught a program filed under the wrong priority.",
+    "try": "In your next report, mark one thing you are unsure of, and say why."
+   },
+   {
+    "theme": "trust",
+    "title": "Keep small promises",
+    "insight": "Trust is built in small, kept commitments: showing up when you said you would, replying when you said you would. Big promises mean little without them.",
+    "record": "The city holds regular Kapihan sa Barangay sessions, meeting residents in their own communities on a schedule.",
+    "try": "Make one small promise this week and keep it on time."
+   },
+   {
+    "theme": "pressure",
+    "title": "Change your mind out loud",
+    "insight": "Changing course when the evidence changes is a strength. Say what you learned, what you will do differently, and what the old plan still owes.",
+    "record": "After listening to zero-waste experts, the city dropped its waste-to-energy plans and shifted to reducing and reusing waste.",
+    "try": "Name one view you have changed this year, and tell someone why."
+   },
+   {
+    "theme": "pressure",
+    "title": "Ask the people closest to the work",
+    "insight": "In a hard moment, the people on the ground usually see what the meeting room cannot. Ask them first, and listen to the answer.",
+    "record": "During COVID-19, Baguio paired police and health workers in contact tracing teams that reached cases within three hours.",
+    "try": "Before your next big decision, ask one person who does the work what could go wrong."
+   },
+   {
+    "theme": "pressure",
+    "title": "Step back when your roles collide",
+    "insight": "If one role could cloud your judgment in another, step back from one of them. Protecting the work matters more than holding the title.",
+    "record": "The mayor stepped down as adviser to a national infrastructure commission, citing conflict-of-interest concerns, because it would also review projects in Baguio.",
+    "try": "List your roles. Does any one of them check another?"
+   },
+   {
+    "theme": "people",
+    "title": "Give credit, take the blame",
+    "insight": "When things go well, name the team. When they go wrong, stand in front of it. People remember which leaders do this.",
+    "record": null,
+    "try": "Thank one person publicly this week for work that usually goes unseen."
+   },
+   {
+    "theme": "people",
+    "title": "Make room for the next one",
+    "insight": "Leadership is measured by who can lead after you. Bring younger people into real decisions, not only ceremonies.",
+    "record": "The city put youth representatives on its boards and committees, and trained middle managers through its Emerging Leaders Program.",
+    "try": "Bring someone younger than you into one decision you are making."
+   },
+   {
+    "theme": "people",
+    "title": "Listen to the quiet ones",
+    "insight": "The loudest voices are not always the most affected. Seek out the people who rarely speak in meetings, and ask them directly.",
+    "record": null,
+    "try": "In your next meeting, ask the quietest person what they think, and wait for the answer."
+   },
+   {
+    "theme": "self",
+    "title": "Your reputation is built when no one is watching",
+    "insight": "The habits you keep in private, like the favors you refuse and the corners you do not cut, become the reputation people see later.",
+    "record": null,
+    "try": "Do one right thing this week that no one will ever know about."
+   },
+   {
+    "theme": "self",
+    "title": "Borrow and share what works",
+    "insight": "No community has to start from zero. Learn from places that solved your problem, and teach what you have learned to others.",
+    "record": "Baguio's contact tracing method was taught to Cebu City and adopted by other LGUs.",
+    "try": "Find one idea from another town or country you could try in yours."
+   },
+   {
+    "theme": "self",
+    "title": "Rest so you can last",
+    "insight": "Public service is a long road. Leaders who never rest make tired decisions. Protect your health and your time with the people you love.",
+    "record": null,
+    "try": "Block one evening this week with no meetings and no messages."
+   }
+  ]
+ }
 };
 
 </script>
@@ -2634,7 +2889,7 @@ window.HG = {
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = S; } }
   var S = load();
   S.role = S.role || "resident"; S.seen = S.seen || {}; S.prac = S.prac || {};
-  S.bseen = S.bseen || {}; S.reviews = S.reviews || []; S.decide = S.decide || {};
+  S.bseen = S.bseen || {}; S.reviews = S.reviews || []; S.decide = S.decide || {}; S.kept = S.kept || {};
 
   var ICON = {
     home: '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 15 16 6l11 9" stroke="#2F6A50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13v13h16V13" stroke="#2F6A50" stroke-width="2" stroke-linejoin="round"/><path d="M14 26v-7h4v7" stroke="#E9B949" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -2767,6 +3022,53 @@ window.HG = {
     }
   });
 
+
+  /* youth leaders' corner */
+  var Y = H.youth, P = Y.pockets, yTheme = "all", yCur = Math.floor(Date.now() / 864e5) % P.length;
+  var SHUF = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M3 6h3.5c1.6 0 2.6.7 3.5 2l1.6 2.3c.9 1.3 1.9 2 3.5 2H17M3 14h3.5c1.3 0 2.2-.5 3-1.4M12.4 7.4C13.2 6.5 14 6 15 6h2M15 4l2 2-2 2M15 10.3l2 2-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function yList() {
+    return P.map(function (p, i) { return i; }).filter(function (i) {
+      return yTheme === "all" || (yTheme === "kept" ? S.kept[i] : P[i].theme === yTheme);
+    });
+  }
+  function themeName(id) { return Y.themes.filter(function (t) { return t.id === id; })[0].name; }
+  function renderYouth() {
+    var opts = [{ id: "all", name: "All" }].concat(Y.themes, [{ id: "kept", name: "Kept" }]);
+    $("ythemes").innerHTML = opts.map(function (o) {
+      var n = o.id === "kept" ? " (" + Object.keys(S.kept).filter(function (k) { return S.kept[k]; }).length + ")" : "";
+      return '<button type="button" data-yt="' + o.id + '" aria-pressed="' + (yTheme === o.id) + '">' + esc(o.name) + n + "</button>";
+    }).join("");
+    var list = yList();
+    if (list.length && list.indexOf(yCur) < 0) yCur = list[0];
+    if (!list.length) {
+      $("pocket").innerHTML = '<p class="th">Kept</p><h3>Nothing kept yet.</h3><p class="in">Tap "Keep this" on any pocket to save it here for later.</p>';
+      $("pindex").innerHTML = '<li class="pempty">Your kept pockets will appear here.</li>';
+      return;
+    }
+    var p = P[yCur], kept = !!S.kept[yCur];
+    $("pocket").innerHTML = '<p class="th">' + esc(themeName(p.theme)) + "</p><h3>" + esc(p.title) + '</h3><p class="in">' + esc(p.insight) + "</p>" +
+      (p.record ? '<p class="rec"><b>From Baguio\'s record</b>' + esc(p.record) + "</p>" : "") +
+      '<p class="try"><b>Try this week</b>' + esc(p.try) + "</p>" +
+      '<div class="acts">' + (list.length > 1 ? '<button type="button" class="pk-btn" id="pk-next">' + SHUF + "Another pocket</button>" : "") +
+      '<button type="button" class="pk-ghost" id="pk-keep" aria-pressed="' + kept + '">' + (kept ? "Kept" : "Keep this") + "</button></div>";
+    $("pindex").innerHTML = list.map(function (i) {
+      return '<li><button type="button" data-pk="' + i + '" aria-current="' + (i === yCur) + '"><i></i><span>' + esc(P[i].title) + "</span>" + (S.kept[i] ? '<span class="kept">Kept</span>' : "<span></span>") + "</button></li>";
+    }).join("");
+  }
+  $("ythemes").addEventListener("click", function (e) { var b = e.target.closest("[data-yt]"); if (b) { yTheme = b.dataset.yt; renderYouth(); } });
+  $("pindex").addEventListener("click", function (e) { var b = e.target.closest("[data-pk]"); if (b) { yCur = +b.dataset.pk; renderYouth(); $("pocket").scrollIntoView({ behavior: "smooth", block: "nearest" }); } });
+  $("pocket").addEventListener("click", function (e) {
+    if (e.target.closest("#pk-next")) {
+      var list = yList(), k = list[Math.floor(Math.random() * list.length)];
+      if (list.length > 1) while (k === yCur) k = list[Math.floor(Math.random() * list.length)];
+      yCur = k; renderYouth(); $("pk-next").focus(); return;
+    }
+    if (e.target.closest("#pk-keep")) {
+      if (S.kept[yCur]) delete S.kept[yCur]; else S.kept[yCur] = true;
+      save(); renderYouth(); var kb = $("pk-keep"); if (kb) kb.focus();
+    }
+  });
+
   /* the sheet that holds Holding Ground over the tracker */
   var sheet = document.getElementById("hg-sheet"), sheetFocus = null;
   function sheetIsOpen() { return sheet.classList.contains("on"); }
@@ -2878,19 +3180,28 @@ window.HG = {
   /* monthly review */
   var now = new Date(), MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var monthIdx = (now.getFullYear() * 12 + now.getMonth()) % B.length, weekNo = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 6048e5);
-  var fIdx = monthIdx;
+  var fIdx = monthIdx, pIdx = -1;
+  function pickPractice() {
+    var n = B[fIdx].practices.length, k = Math.floor(Math.random() * n);
+    if (n > 1 && k === pIdx) k = (k + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    pIdx = k;
+  }
   function renderFocus() {
-    var b = B[fIdx], ins = b.rep[weekNo % b.rep.length];
+    if (pIdx < 0) pickPractice();
+    var b = B[fIdx], ins = b.practices[pIdx];
     $("focus").innerHTML = '<span class="when">' + (fIdx === monthIdx ? "Focus for " + MONTHS[now.getMonth()] + " " + now.getFullYear() : "Focus you chose") + "</span>" +
       "<h3><b>" + esc(b.name) + "</b></h3>" +
-      '<p class="ins"><b>This week\'s practice:</b> ' + esc(ins) + "</p>" +
+      '<div class="prac"><p class="ins"><b>A practice to try:</b> ' + esc(ins) + "</p>" +
+      '<div class="prac-row"><button type="button" class="pr-btn" id="pr-next"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M3 6h3.5c1.6 0 2.6.7 3.5 2l1.6 2.3c.9 1.3 1.9 2 3.5 2H17M3 14h3.5c1.3 0 2.2-.5 3-1.4M12.4 7.4C13.2 6.5 14 6 15 6h2M15 4l2 2-2 2M15 10.3l2 2-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Show another practice</button>' +
+      '<span class="prac-dots" aria-label="Practice ' + (pIdx + 1) + " of " + b.practices.length + '">' + b.practices.map(function (_, k) { return '<i class="' + (k === pIdx ? "on" : "") + '"></i>'; }).join("") + '</span><span class="prac-count">' + b.practices.length + " practices for " + esc(b.name) + "</span></div></div>" +
       '<p class="q">' + esc(b.q) + "</p>" +
       '<label class="sr" for="rev-note">Your notes</label><textarea id="rev-note" placeholder="What did you notice? What will you do differently next month?"></textarea>' +
       '<div class="row"><button type="button" class="btn-d" id="rev-save">Save to my record</button><button type="button" class="link-btn" data-block="' + b.id + '">Open the ' + esc(b.name) + ' playbook</button><span class="small-note" id="rev-msg" aria-live="polite" style="margin:0"></span></div>' +
       '<div class="switch" role="group" aria-label="Choose another focus">' + B.map(function (x, i) { return '<button type="button" data-focus="' + i + '" aria-pressed="' + (i === fIdx) + '">' + esc(x.name) + "</button>"; }).join("") + "</div>";
   }
   $("focus").addEventListener("click", function (e) {
-    var f = e.target.closest("[data-focus]"); if (f) { fIdx = +f.dataset.focus; renderFocus(); return; }
+    var f = e.target.closest("[data-focus]"); if (f) { fIdx = +f.dataset.focus; pIdx = -1; renderFocus(); return; }
+    if (e.target.id === "pr-next") { var note = $("rev-note").value; pickPractice(); renderFocus(); $("rev-note").value = note; $("pr-next").focus(); return; }
     var ob = e.target.closest("[data-block]"); if (ob) { openBlock(ob.dataset.block); return; }
     if (e.target.id === "rev-save") {
       var t = $("rev-note").value.trim(); if (!t) { $("rev-msg").textContent = "Write a note first."; return; }
@@ -2926,7 +3237,7 @@ window.HG = {
   if ($("updated")) $("updated").textContent = H.updated;
 
   renderWheel(); renderFocus(); renderDecide(); renderHistory();
-  renderRoles(); renderKit(); renderTiles();
+  renderRoles(); renderKit(); renderTiles(); renderYouth();
   function fromHash() {
     var m = /^#lesson-(\d+)$/.exec(location.hash); if (m && L[+m[1] - 1]) openStory(+m[1]);
     var k = /^#block-([a-z]+)$/.exec(location.hash); if (k) openBlock(k[1]);
